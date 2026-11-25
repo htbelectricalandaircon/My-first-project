@@ -409,7 +409,7 @@ SUBURB_PAGES = [
          ],
          nearby=["Neutral Bay", "Cremorne", "Balmoral", "Beauty Point", "Clontarf", "Cremorne Point"]),
     dict(name="Neutral Bay", postcode="2089",
-         desc="Neutral Bay 2089 electrician next door to our North Sydney base: power points, lighting, cooktops and ovens, and split systems for apartments. 0403 116 368.",
+         desc="Neutral Bay 2089 electrician next door to our North Sydney base: power points, lighting, cooktops and ovens, and apartment split systems. 0403 116 368.",
          local="Neutral Bay 2089 sits right next door to our North Sydney base, with Cremorne, Kirribilli and Mosman close by. The suburb mixes apartment blocks, older homes and busy shops along Military Road.",
          homes="Older apartment buildings can have fewer power points than modern living needs, and wiring that's worth checking before anything new is added. Air conditioning in an apartment usually needs strata approval first, and we can provide the system details and outdoor unit location your strata asks for.",
          plan='Adding or relocating power points, upgrading lighting or connecting a new appliance falls under <a href="electrical-installations.html">electrical installations</a>. Swapping an old cooktop or oven in an apartment kitchen? <a href="kitchen-appliance-installation.html">Kitchen appliance installation</a> explains what to check first, including whether a new circuit is needed. Planning a bigger update to an older home? See <a href="renovation-electrician.html">renovation electrical work</a>.',
