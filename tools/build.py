@@ -25,7 +25,10 @@ from landing_content import SERVICE_PAGES, SUBURB_PAGES
 # HTB_HOLD_PENDING=1 to leave them, and every link to them, out of the site, so the
 # other fixes can be deployed first. The same switch holds back the new job photos
 # (NEW_JOB_PHOTOS) until permissions are confirmed. A normal build includes both.
-PENDING_APPROVAL = {"electrical-installations", "renovation-electrician"}
+# Phase 2: the Electrical Installations and Renovation pages were rewritten to use only
+# claims already published elsewhere on the site, so they are no longer held. Add a slug
+# back here to hold a page again (suburb copy in landing_content.py also links to them).
+PENDING_APPROVAL = set()
 HOLD_PENDING = os.environ.get("HTB_HOLD_PENDING") == "1"
 if HOLD_PENDING:
     SERVICE_PAGES = [sp for sp in SERVICE_PAGES if sp["slug"] not in PENDING_APPROVAL]
@@ -49,7 +52,7 @@ SUBURB_FILE = {sp["name"]: sp["file"] for sp in SUBURB_PAGES}
 ITEM_PAGE = {
     "Renovation Electrical Work": "renovation-electrician",
     "Power Point Installation": "electrical-installations",
-    "Cooktop & Oven Installation": "electrical-installations",
+    "Cooktop & Oven Installation": "kitchen-appliance-installation",
     "Smoke Alarm Installation": "electrical-installations",
     "Exhaust Fans": "electrical-installations",
     "Heated Towel Rail Installation": "renovation-electrician",
@@ -964,6 +967,13 @@ def work_section(files, cls=""):
     </section>"""
 
 LANDING = []
+# Priority suburbs linked from the prose of service pages that set areas=True.
+PRIORITY_SUBURBS = ["North Sydney", "Cammeray", "Neutral Bay", "Cremorne", "Crows Nest", "Mosman"]
+
+def areas_para():
+    links = [f'<a href="{SUBURB_FILE[n]}">{n}</a>' for n in PRIORITY_SUBURBS[1:]]
+    return (f'<p>We\'re based in <a href="{SUBURB_FILE[PRIORITY_SUBURBS[0]]}">North Sydney</a> and work across the Lower North Shore, '
+            f'including {", ".join(links[:-1])} and {links[-1]}, as well as Sydney wide.</p>')
 
 for sp in SERVICE_PAGES:
     fn = SVC_FILE[sp["slug"]]
@@ -982,7 +992,7 @@ for sp in SERVICE_PAGES:
     <section>
       <div class="container landing-grid">
         <div class="prose">
-          {"".join(f"<p>{para}</p>" for para in sp["intro"])}
+          {"".join(f"<p>{para}</p>" for para in sp["intro"])}{areas_para() if sp.get("areas") else ""}
           <h2>{sp["list_title"]}</h2>
           <ul class="tick-list">{"".join(f"<li>{ico('check')}{i}</li>" for i in sp["items"])}</ul>{safety}
           <h2>Why choose HTB Electrical &amp; Air Conditioning?</h2>
@@ -1036,6 +1046,7 @@ for sp in SERVICE_PAGES:
 SUBURB_SERVICES = [
     ("electrical-installations", "outlet", "Power points, lighting, circuits and appliance connections."),
     ("renovation-electrician", "home", "Electrical planning, rough-in and fit-off for renovations."),
+    ("kitchen-appliance-installation", "cooktop", "Cooktops, ovens and kitchen exhaust fans, with new circuits if required."),
     ("emergency-electrician-sydney", "wrench", "Electrical repairs, fault finding and 24-hour emergency call-outs."),
     ("switchboard-upgrades", "board", "New switchboards, circuit breakers and RCD safety switches."),
     ("lighting-installation", "downlight", "LED downlights, pendants, strip lighting and feature lights."),
@@ -1062,12 +1073,16 @@ for sp in SUBURB_PAGES:
         ("Are you licensed and insured?", f"Yes. HTB Electrical &amp; Air Conditioning holds NSW Electrical Contractor Licence No. {LICENCE}, Tony is a qualified electrician and air conditioning technician, and the business is fully insured."),
         ("Do you give free quotes?", "Yes. Send us your details and a photo of the job using the form on this page, or give us a call, and we'll give you a free quote."),
     ]
+    faqs[1:1] = sp.get("faqs", [])
+    # Suburbs with a "focus" list show those services first, in that order.
+    focus = sp.get("focus", [])
+    services_here = sorted(SUBURB_SERVICES, key=lambda x: focus.index(x[0]) if x[0] in focus else len(focus))
     cards = "".join(f"""
             <div class="svc-item">
               <h3>{ico(ic)}{SVC_BY_SLUG[slug]["name"]}</h3>
               <p>{d}</p>
               <a class="more" href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]} in {n} →</a>
-            </div>""" for slug, ic, d in SUBURB_SERVICES)
+            </div>""" for slug, ic, d in services_here)
     body = page_hero(f"Electrician &amp; Air Conditioning in {n}",
                      f"Licensed local electrician and air conditioning technician servicing {n} NSW {sp['postcode']} – emergency call-outs 24 hours.",
                      breadcrumb(*trail) + hero_actions(), "page-locations.jpg") + f"""
@@ -1077,10 +1092,11 @@ for sp in SUBURB_PAGES:
         <div class="prose">
           <h2>Your local electrician in {n}</h2>
           <p>{sp["local"]}</p>
-          <p>{sp["homes"]}</p>
+          <p>{sp["homes"]}</p>{f"""
+          <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}
           <p>Tony Bui is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
           <h2>Electrical &amp; air conditioning services in {n}</h2>
-          <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in SUBURB_SERVICES)}</ul>
+          <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in services_here)}</ul>
         </div>
         <div id="enquire">
           {short_form("e", f"Get a Free Quote in {n}", "Send us your details and we'll be in touch.", f"New quote request – website ({n})")}
@@ -1092,7 +1108,7 @@ for sp in SUBURB_PAGES:
       <div class="container">
         <div class="center">
           <h2 class="section-title">What We Do in {n}</h2>
-          <p class="section-intro">Homes, apartments and businesses in {n} – small repairs to full installations.</p>
+          <p class="section-intro">{sp.get("what") or f"Homes, apartments and businesses in {n} – small repairs to full installations."}</p>
         </div>
         <div class="svc-grid">{cards}
         </div>
@@ -1118,7 +1134,7 @@ for sp in SUBURB_PAGES:
 
 {CTA}"""
     title = f"Electrician {n} {sp['postcode']} &amp; Air Con | HTB Electrical"
-    desc = f"Licensed {n} electrician & air con installer. Electrical installations, renovations, EV chargers, split & ducted air con. 24/7 emergencies. {PHONE}."
+    desc = sp.get("desc") or f"Licensed {n} electrician & air con installer. Electrical installations, renovations, EV chargers, split & ducted air con. 24/7 emergencies. {PHONE}."
     head = ld({"@context": "https://schema.org", "@type": "Service",
                "name": f"Electrician and air conditioning in {n}", "serviceType": "Electrician", "url": page_url(fn),
                "provider": BUSINESS_REF,

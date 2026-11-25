@@ -14,6 +14,9 @@ python3 tools/build.py .
 
 Service and suburb page copy lives in `tools/landing_content.py`.
 
+The live site is built with `HTB_HOLD_PENDING=1 python3 tools/build.py .`, which leaves out
+the job photos listed in `NEW_JOB_PHOTOS` (they are not in `images/` yet).
+
 Styles are in `styles.css`, shared scripts in `site.js`, and photos in `images/`.
 
 ## Checking changes
