@@ -983,7 +983,7 @@ for sp in SERVICE_PAGES:
           <div class="quote-tips">
             <h2>For a faster, more accurate quote</h2>
             <p>Attach photos to the form above, or mention these in your message:</p>
-            <ul class="tick-list">{"".join(f"<li>{ico('check')}{t}</li>" for t in sp["quote_tips"])}</ul>
+            <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{t}</span></li>" for t in sp["quote_tips"])}</ul>
           </div>"""
     related = "".join(f"""
           <a class="rel-card" href="{SVC_FILE[r]}"><strong>{SVC_BY_SLUG[r]["name"]}</strong><span>Learn more →</span></a>""" for r in sp["related"])
@@ -994,10 +994,10 @@ for sp in SERVICE_PAGES:
         <div class="prose">
           {"".join(f"<p>{para}</p>" for para in sp["intro"])}{areas_para() if sp.get("areas") else ""}
           <h2>{sp["list_title"]}</h2>
-          <ul class="tick-list">{"".join(f"<li>{ico('check')}{i}</li>" for i in sp["items"])}</ul>{safety}
+          <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{i}</span></li>" for i in sp["items"])}</ul>{safety}
           <h2>Why choose HTB Electrical &amp; Air Conditioning?</h2>
           <ul class="tick-list">
-            <li>{ico('check')}Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</li>
+            <li>{ico('check')}<span>Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</span></li>
             <li>{ico('check')}Family-owned North Sydney business with more than 10 years' experience</li>
             <li>{ico('check')}Open 7am–7pm, with 24-hour emergency call-outs</li>
             <li>{ico('check')}Clear, upfront pricing and honest advice</li>
