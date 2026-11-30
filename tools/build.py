@@ -1162,8 +1162,8 @@ not_found = page_hero("Page Not Found", "Sorry, we couldn't find that page. It m
     </section>"""
 PAGES = [
     ("index.html", "Electrician &amp; Air Conditioning North Sydney | HTB Electrical", D, home, "index.html"),
-    ("services.html", "Electrical &amp; Air Con Services Sydney | HTB Electrical",
-     "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air conditioning installation, service and repairs across Sydney.", services, "services.html"),
+    ("services.html", "Electrical &amp; Air Con Services North Sydney | HTB Electrical",
+     "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air con installation and repairs in North Sydney and across Sydney.", services, "services.html"),
     ("about.html", "About Tony Bui | North Sydney Electrician | HTB Electrical",
      "Meet Tony Bui – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
     ("locations.html", "Electrician Service Areas Across Sydney | HTB Electrical",
