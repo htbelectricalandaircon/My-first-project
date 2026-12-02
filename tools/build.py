@@ -52,7 +52,7 @@ SUBURB_FILE = {sp["name"]: sp["file"] for sp in SUBURB_PAGES}
 ITEM_PAGE = {
     "Renovation Electrical Work": "renovation-electrician",
     "Power Point Installation": "electrical-installations",
-    "Cooktop & Oven Installation": "kitchen-appliance-installation",
+    "Cooktop & Oven Installation": "electrical-installations",
     "Smoke Alarm Installation": "electrical-installations",
     "Exhaust Fans": "electrical-installations",
     "Heated Towel Rail Installation": "renovation-electrician",
@@ -178,7 +178,7 @@ def business_schema():
         "telephone": "+61403116368",
         "email": EMAIL,
         "priceRange": "$$",
-        "founder": {"@type": "Person", "name": "Tony Bui"},
+        "founder": {"@type": "Person", "name": "Tony"},
         "address": {"@type": "PostalAddress", "addressLocality": "North Sydney",
                     "addressRegion": "NSW", "postalCode": "2060", "addressCountry": "AU"},
         "geo": {"@type": "GeoCoordinates", "latitude": -33.8390, "longitude": 151.2072},
@@ -635,7 +635,7 @@ home = f"""    <section class="hero">
           <a href="quote.html" class="btn btn-navy-outline">Get a Free Quote</a>
         </div>
       </div>
-      <img class="welcome-img" src="images/welcome-tony.jpg" alt="Tony Bui with the HTB Electrical &amp; Air Conditioning van near the Sydney Harbour Bridge" loading="lazy" width="1400" height="966">
+      <img class="welcome-img" src="images/welcome-tony.jpg" alt="Tony with the HTB Electrical &amp; Air Conditioning van near the Sydney Harbour Bridge" loading="lazy" width="1400" height="966">
       </div>
     </section>
 
@@ -757,8 +757,8 @@ about = page_hero("About Us", "The best &amp; trusted in North Sydney.", photo="
           </div>
         </div>
         <div class="profile">
-          <img class="profile-photo" src="images/about-tony.jpg" alt="Tony Bui, owner of HTB Electrical &amp; Air Conditioning, after installing a feature light" width="800" height="1000">
-          <h3>Tony Bui</h3>
+          <img class="profile-photo" src="images/about-tony.jpg" alt="Tony, owner of HTB Electrical &amp; Air Conditioning, after installing a feature light" width="800" height="1000">
+          <h3>Tony</h3>
           <p class="role">Owner · Qualified Electrician &amp; Air Conditioning Technician</p>
           <p class="about-tony">Tony is a qualified electrician and air conditioning technician with more than 10 years of experience. He founded HTB Electrical &amp; Air Conditioning to give Sydney families the honest, reliable service he’d want for his own home. Tony looks after every job personally, from small repairs to full installations, and takes pride in clear communication, fair pricing and leaving every home clean and tidy.</p>
         </div>
@@ -1048,7 +1048,7 @@ for sp in SERVICE_PAGES:
 SUBURB_SERVICES = [
     ("electrical-installations", "outlet", "Power points, lighting, circuits and appliance connections."),
     ("renovation-electrician", "home", "Electrical planning, rough-in and fit-off for renovations."),
-    ("kitchen-appliance-installation", "cooktop", "Cooktops, ovens and kitchen exhaust fans, with new circuits if required."),
+    ("air-conditioning-installation", "aircon", "Split system or ducted air con, chosen for your home, power circuit included."),
     ("emergency-electrician-sydney", "wrench", "Electrical repairs, fault finding and 24-hour emergency call-outs."),
     ("switchboard-upgrades", "board", "New switchboards, circuit breakers and RCD safety switches."),
     ("lighting-installation", "downlight", "LED downlights, pendants, strip lighting and feature lights."),
@@ -1096,7 +1096,7 @@ for sp in SUBURB_PAGES:
           <p>{sp["local"]}</p>
           <p>{sp["homes"]}</p>{f"""
           <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}
-          <p>Tony Bui is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
+          <p>Tony is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
           <h2>Electrical &amp; air conditioning services in {n}</h2>
           <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in services_here)}</ul>
         </div>
@@ -1204,8 +1204,8 @@ PAGES = [
     ("index.html", "Electrician &amp; Air Conditioning North Sydney | HTB Electrical", D, home, "index.html"),
     ("services.html", "Electrical &amp; Air Con Services North Sydney | HTB Electrical",
      "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air con installation and repairs in North Sydney and across Sydney.", services, "services.html"),
-    ("about.html", "About Tony Bui | North Sydney Electrician | HTB Electrical",
-     "Meet Tony Bui – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
+    ("about.html", "About Tony | North Sydney Electrician | HTB Electrical",
+     "Meet Tony – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
     ("locations.html", "Electrician Service Areas Across Sydney | HTB Electrical",
      "Electrical and air conditioning services across North Sydney, the Lower North Shore, Sydney CBD, Northern Beaches, Inner West, Hills and Eastern Suburbs.", locations, "locations.html"),
     ("contact.html", "Contact HTB Electrical | Electrician North Sydney",
