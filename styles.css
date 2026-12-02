@@ -726,3 +726,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .quote-tips h2 { font-size: 1.1rem; margin: 0 0 6px; }
 .quote-tips p { margin: 0 0 10px; font-size: 0.95rem; }
 .quote-tips .tick-list li { font-size: 0.95rem; }
+
+/* Privacy note under forms, footer privacy link, privacy page */
+.form-privacy { font-size: 0.85rem; color: var(--muted); margin-top: 10px; text-align: center; }
+.form-privacy a { color: var(--navy); text-decoration: underline; }
+.foot-bottom a { color: rgba(255,255,255,0.85); }
+.prose .updated { color: var(--muted); font-size: 0.9rem; margin-top: 24px; }

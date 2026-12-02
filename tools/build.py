@@ -25,7 +25,10 @@ from landing_content import SERVICE_PAGES, SUBURB_PAGES
 # HTB_HOLD_PENDING=1 to leave them, and every link to them, out of the site, so the
 # other fixes can be deployed first. The same switch holds back the new job photos
 # (NEW_JOB_PHOTOS) until permissions are confirmed. A normal build includes both.
-PENDING_APPROVAL = {"electrical-installations", "renovation-electrician"}
+# Phase 2: the Electrical Installations and Renovation pages were rewritten to use only
+# claims already published elsewhere on the site, so they are no longer held. Add a slug
+# back here to hold a page again (suburb copy in landing_content.py also links to them).
+PENDING_APPROVAL = set()
 HOLD_PENDING = os.environ.get("HTB_HOLD_PENDING") == "1"
 if HOLD_PENDING:
     SERVICE_PAGES = [sp for sp in SERVICE_PAGES if sp["slug"] not in PENDING_APPROVAL]
@@ -175,7 +178,7 @@ def business_schema():
         "telephone": "+61403116368",
         "email": EMAIL,
         "priceRange": "$$",
-        "founder": {"@type": "Person", "name": "Tony Bui"},
+        "founder": {"@type": "Person", "name": "Tony"},
         "address": {"@type": "PostalAddress", "addressLocality": "North Sydney",
                     "addressRegion": "NSW", "postalCode": "2060", "addressCountry": "AU"},
         "geo": {"@type": "GeoCoordinates", "latitude": -33.8390, "longitude": 151.2072},
@@ -311,7 +314,7 @@ def page(filename, title, description, body, active=None, extra_head=""):
           </ul>
         </div>
       </div>
-      <div class="foot-bottom">&copy; <span id="year">2026</span> HTB Electrical &amp; Air Conditioning Pty Ltd. All rights reserved.</div>
+      <div class="foot-bottom">&copy; <span id="year">2026</span> HTB Electrical &amp; Air Conditioning Pty Ltd. All rights reserved. &middot; <a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 
@@ -375,6 +378,7 @@ def short_form(p, heading, hint, subject, card_cls="form-card"):
               <p class="help">Attach a photo or document of the job (max 5 MB).</p>
             </div>
             <button type="submit" class="btn btn-red btn-block">Submit</button>
+            <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
           </form>"""
 
 def page_hero(title, sub, extra="", photo=None):
@@ -631,7 +635,7 @@ home = f"""    <section class="hero">
           <a href="quote.html" class="btn btn-navy-outline">Get a Free Quote</a>
         </div>
       </div>
-      <img class="welcome-img" src="images/welcome-tony.jpg" alt="Tony Bui with the HTB Electrical &amp; Air Conditioning van near the Sydney Harbour Bridge" loading="lazy" width="1400" height="966">
+      <img class="welcome-img" src="images/welcome-tony.jpg" alt="Tony with the HTB Electrical &amp; Air Conditioning van near the Sydney Harbour Bridge" loading="lazy" width="1400" height="966">
       </div>
     </section>
 
@@ -753,8 +757,8 @@ about = page_hero("About Us", "The best &amp; trusted in North Sydney.", photo="
           </div>
         </div>
         <div class="profile">
-          <img class="profile-photo" src="images/about-tony.jpg" alt="Tony Bui, owner of HTB Electrical &amp; Air Conditioning, after installing a feature light" width="800" height="1000">
-          <h3>Tony Bui</h3>
+          <img class="profile-photo" src="images/about-tony.jpg" alt="Tony, owner of HTB Electrical &amp; Air Conditioning, after installing a feature light" width="800" height="1000">
+          <h3>Tony</h3>
           <p class="role">Owner · Qualified Electrician &amp; Air Conditioning Technician</p>
           <p class="about-tony">Tony is a qualified electrician and air conditioning technician with more than 10 years of experience. He founded HTB Electrical &amp; Air Conditioning to give Sydney families the honest, reliable service he’d want for his own home. Tony looks after every job personally, from small repairs to full installations, and takes pride in clear communication, fair pricing and leaving every home clean and tidy.</p>
         </div>
@@ -880,6 +884,7 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
             <p class="help">Please attach a photo or document that will help describe your job (max 5 MB).</p>
           </div>
           <button type="submit" class="btn btn-red btn-block">Submit</button>
+          <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
         </form>
 
         <aside class="side-panel">
@@ -964,6 +969,13 @@ def work_section(files, cls=""):
     </section>"""
 
 LANDING = []
+# Priority suburbs linked from the prose of service pages that set areas=True.
+PRIORITY_SUBURBS = ["North Sydney", "Cammeray", "Neutral Bay", "Cremorne", "Crows Nest", "Mosman"]
+
+def areas_para():
+    links = [f'<a href="{SUBURB_FILE[n]}">{n}</a>' for n in PRIORITY_SUBURBS[1:]]
+    return (f'<p>We\'re based in <a href="{SUBURB_FILE[PRIORITY_SUBURBS[0]]}">North Sydney</a> and work across the Lower North Shore, '
+            f'including {", ".join(links[:-1])} and {links[-1]}, as well as Sydney wide.</p>')
 
 for sp in SERVICE_PAGES:
     fn = SVC_FILE[sp["slug"]]
@@ -973,7 +985,7 @@ for sp in SERVICE_PAGES:
           <div class="quote-tips">
             <h2>For a faster, more accurate quote</h2>
             <p>Attach photos to the form above, or mention these in your message:</p>
-            <ul class="tick-list">{"".join(f"<li>{ico('check')}{t}</li>" for t in sp["quote_tips"])}</ul>
+            <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{t}</span></li>" for t in sp["quote_tips"])}</ul>
           </div>"""
     related = "".join(f"""
           <a class="rel-card" href="{SVC_FILE[r]}"><strong>{SVC_BY_SLUG[r]["name"]}</strong><span>Learn more →</span></a>""" for r in sp["related"])
@@ -982,12 +994,12 @@ for sp in SERVICE_PAGES:
     <section>
       <div class="container landing-grid">
         <div class="prose">
-          {"".join(f"<p>{para}</p>" for para in sp["intro"])}
+          {"".join(f"<p>{para}</p>" for para in sp["intro"])}{areas_para() if sp.get("areas") else ""}
           <h2>{sp["list_title"]}</h2>
-          <ul class="tick-list">{"".join(f"<li>{ico('check')}{i}</li>" for i in sp["items"])}</ul>{safety}
+          <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{i}</span></li>" for i in sp["items"])}</ul>{safety}
           <h2>Why choose HTB Electrical &amp; Air Conditioning?</h2>
           <ul class="tick-list">
-            <li>{ico('check')}Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</li>
+            <li>{ico('check')}<span>Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</span></li>
             <li>{ico('check')}Family-owned North Sydney business with more than 10 years' experience</li>
             <li>{ico('check')}Open 7am–7pm, with 24-hour emergency call-outs</li>
             <li>{ico('check')}Clear, upfront pricing and honest advice</li>
@@ -1036,6 +1048,7 @@ for sp in SERVICE_PAGES:
 SUBURB_SERVICES = [
     ("electrical-installations", "outlet", "Power points, lighting, circuits and appliance connections."),
     ("renovation-electrician", "home", "Electrical planning, rough-in and fit-off for renovations."),
+    ("air-conditioning-installation", "aircon", "Split system or ducted air con, chosen for your home, power circuit included."),
     ("emergency-electrician-sydney", "wrench", "Electrical repairs, fault finding and 24-hour emergency call-outs."),
     ("switchboard-upgrades", "board", "New switchboards, circuit breakers and RCD safety switches."),
     ("lighting-installation", "downlight", "LED downlights, pendants, strip lighting and feature lights."),
@@ -1062,12 +1075,16 @@ for sp in SUBURB_PAGES:
         ("Are you licensed and insured?", f"Yes. HTB Electrical &amp; Air Conditioning holds NSW Electrical Contractor Licence No. {LICENCE}, Tony is a qualified electrician and air conditioning technician, and the business is fully insured."),
         ("Do you give free quotes?", "Yes. Send us your details and a photo of the job using the form on this page, or give us a call, and we'll give you a free quote."),
     ]
+    faqs[1:1] = sp.get("faqs", [])
+    # Suburbs with a "focus" list show those services first, in that order.
+    focus = sp.get("focus", [])
+    services_here = sorted(SUBURB_SERVICES, key=lambda x: focus.index(x[0]) if x[0] in focus else len(focus))
     cards = "".join(f"""
             <div class="svc-item">
               <h3>{ico(ic)}{SVC_BY_SLUG[slug]["name"]}</h3>
               <p>{d}</p>
               <a class="more" href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]} in {n} →</a>
-            </div>""" for slug, ic, d in SUBURB_SERVICES)
+            </div>""" for slug, ic, d in services_here)
     body = page_hero(f"Electrician &amp; Air Conditioning in {n}",
                      f"Licensed local electrician and air conditioning technician servicing {n} NSW {sp['postcode']} – emergency call-outs 24 hours.",
                      breadcrumb(*trail) + hero_actions(), "page-locations.jpg") + f"""
@@ -1077,10 +1094,11 @@ for sp in SUBURB_PAGES:
         <div class="prose">
           <h2>Your local electrician in {n}</h2>
           <p>{sp["local"]}</p>
-          <p>{sp["homes"]}</p>
-          <p>Tony Bui is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
+          <p>{sp["homes"]}</p>{f"""
+          <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}
+          <p>Tony is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
           <h2>Electrical &amp; air conditioning services in {n}</h2>
-          <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in SUBURB_SERVICES)}</ul>
+          <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in services_here)}</ul>
         </div>
         <div id="enquire">
           {short_form("e", f"Get a Free Quote in {n}", "Send us your details and we'll be in touch.", f"New quote request – website ({n})")}
@@ -1092,7 +1110,7 @@ for sp in SUBURB_PAGES:
       <div class="container">
         <div class="center">
           <h2 class="section-title">What We Do in {n}</h2>
-          <p class="section-intro">Homes, apartments and businesses in {n} – small repairs to full installations.</p>
+          <p class="section-intro">{sp.get("what") or f"Homes, apartments and businesses in {n} – small repairs to full installations."}</p>
         </div>
         <div class="svc-grid">{cards}
         </div>
@@ -1118,7 +1136,7 @@ for sp in SUBURB_PAGES:
 
 {CTA}"""
     title = f"Electrician {n} {sp['postcode']} &amp; Air Con | HTB Electrical"
-    desc = f"Licensed {n} electrician & air con installer. Electrical installations, renovations, EV chargers, split & ducted air con. 24/7 emergencies. {PHONE}."
+    desc = sp.get("desc") or f"Licensed {n} electrician & air con installer. Electrical installations, renovations, EV chargers, split & ducted air con. 24/7 emergencies. {PHONE}."
     head = ld({"@context": "https://schema.org", "@type": "Service",
                "name": f"Electrician and air conditioning in {n}", "serviceType": "Electrician", "url": page_url(fn),
                "provider": BUSINESS_REF,
@@ -1136,6 +1154,28 @@ thanks = page_hero("Thank You!", "Your request has been sent.") + f"""
           <a href="{TEL}" class="btn btn-red">{ico("phone")}Call {PHONE}</a>
           <a href="/" class="btn btn-navy-outline">Back to Home</a>
         </div>
+      </div>
+    </section>"""
+
+# ---------- Privacy ----------
+privacy = page_hero("Privacy", "How we handle the details you send us through this website.") + f"""
+
+    <section>
+      <div class="container narrow prose">
+        <p>HTB Electrical &amp; Air Conditioning Pty Ltd (&ldquo;HTB&rdquo;, &ldquo;we&rdquo;) respects your privacy. This notice explains what we collect through this website and how we use it.</p>
+        <h2>What we collect</h2>
+        <p>When you request a quote or contact us through the website, we collect the details you enter: your name, phone number, email address, the job address, the service you need, a description of the work and any photos or files you attach.</p>
+        <h2>How we use it</h2>
+        <p>We use your details to respond to your enquiry, prepare a quote and carry out and follow up on the work you ask us to do. We don't sell your information.</p>
+        <h2>How our forms work</h2>
+        <p>Our website forms are delivered to our business email by FormSubmit (formsubmit.co), a third-party form service. FormSubmit states that it keeps form submissions for 30 days, and its forms use Google reCAPTCHA to block spam. FormSubmit's own privacy policy explains how it handles data.</p>
+        <h2>Website analytics</h2>
+        <p>We use Google Analytics, through Google Tag Manager, to understand how visitors use our website, for example which pages are viewed and whether our phone number is tapped. This uses cookies. You can block cookies in your browser settings. Google's privacy policy explains how Google uses this data.</p>
+        <h2>Your choices</h2>
+        <p>You don't have to use our website forms. You can call us on <a href="{TEL}">{PHONE}</a> instead.</p>
+        <h2>Access and corrections</h2>
+        <p>To ask what information we hold about you, or to correct or delete it, call <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <p class="updated">Last updated: December 2026</p>
       </div>
     </section>"""
 
@@ -1164,14 +1204,16 @@ PAGES = [
     ("index.html", "Electrician &amp; Air Conditioning North Sydney | HTB Electrical", D, home, "index.html"),
     ("services.html", "Electrical &amp; Air Con Services North Sydney | HTB Electrical",
      "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air con installation and repairs in North Sydney and across Sydney.", services, "services.html"),
-    ("about.html", "About Tony Bui | North Sydney Electrician | HTB Electrical",
-     "Meet Tony Bui – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
+    ("about.html", "About Tony | North Sydney Electrician | HTB Electrical",
+     "Meet Tony – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
     ("locations.html", "Electrician Service Areas Across Sydney | HTB Electrical",
      "Electrical and air conditioning services across North Sydney, the Lower North Shore, Sydney CBD, Northern Beaches, Inner West, Hills and Eastern Suburbs.", locations, "locations.html"),
     ("contact.html", "Contact HTB Electrical | Electrician North Sydney",
      "Call HTB Electrical & Air Conditioning on " + PHONE + " (7am–7pm, emergency call-outs 24 hours) or send your enquiry. Licensed electrician in North Sydney.", contact, "contact.html"),
     ("quote.html", "Free Electrical &amp; Air Con Quote Sydney | HTB Electrical",
      "Request a free quote or booking for electrical or air conditioning work in Sydney. Attach photos and we'll get back to you fast.", quote_page, None),
+    ("privacy.html", "Privacy Notice | HTB Electrical &amp; Air Conditioning",
+     "How HTB Electrical & Air Conditioning collects and uses the details you send through the quote and contact forms on this website.", privacy, None),
     ("thanks.html", "Thank You | HTB Electrical &amp; Air Conditioning", "Thank you for your enquiry.", thanks, None),
     ("404.html", "Page Not Found | HTB Electrical &amp; Air Conditioning", "The page you were looking for could not be found.", not_found, None, '\n  <base href="/">'),
 ] + LANDING
