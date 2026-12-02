@@ -66,13 +66,15 @@ ITEM_PAGE = {
     "Split System Installation": "split-system-air-conditioning-installation",
     "Air Conditioner Replacement": "split-system-air-conditioning-installation",
     "Ducted Air Conditioning Installation": "ducted-air-conditioning-installation",
+    "Dedicated Power Circuits": "air-conditioning-installation",
     "Servicing & Maintenance": "air-conditioning-service-repairs",
     "Air Conditioning Repairs": "air-conditioning-service-repairs",
 }
 if HOLD_PENDING:
     ITEM_PAGE = {k: v for k, v in ITEM_PAGE.items() if v not in PENDING_APPROVAL}
+CHIP_ALIAS = {"Sydney": "Sydney CBD"}  # the Sydney CBD region lists the suburb as "Sydney"
 def suburb_chip(name):
-    f = SUBURB_FILE.get(name)
+    f = SUBURB_FILE.get(name) or SUBURB_FILE.get(CHIP_ALIAS.get(name, ""))
     return f'<li class="link"><a href="{f}">{name}</a></li>' if f else f"<li>{name}</li>"
 
 TODO = lambda s: f'<span class="todo">{s}</span>'
@@ -701,6 +703,7 @@ home = f"""    <section class="hero">
 {CTA}"""
 
 # ---------- Services ----------
+SECTION_GUIDE = {"ac-installation": ' Not sure which suits your home? See <a href="air-conditioning-installation.html">split system vs ducted air conditioning</a>.'}
 svc_sections = ""
 for i, (sid, icon, title, intro, items) in enumerate(SERVICES):
     cards = "".join(f"""
@@ -716,7 +719,7 @@ for i, (sid, icon, title, intro, items) in enumerate(SERVICES):
           <div class="icon-wrap">{ico(icon)}</div>
           <h2 class="section-title">{title}</h2>
         </div>
-        <p class="section-intro">{intro}</p>
+        <p class="section-intro">{intro}{SECTION_GUIDE.get(sid, "")}</p>
         <img class="svc-banner" src="images/banner-{sid}.jpg" alt="{title}" loading="lazy" {img_dims(f"banner-{sid}.jpg")}>
         <div class="svc-grid">{cards}
         </div>
