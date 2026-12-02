@@ -314,7 +314,7 @@ def page(filename, title, description, body, active=None, extra_head=""):
           </ul>
         </div>
       </div>
-      <div class="foot-bottom">&copy; <span id="year">2026</span> HTB Electrical &amp; Air Conditioning Pty Ltd. All rights reserved.</div>
+      <div class="foot-bottom">&copy; <span id="year">2026</span> HTB Electrical &amp; Air Conditioning Pty Ltd. All rights reserved. &middot; <a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 
@@ -378,6 +378,7 @@ def short_form(p, heading, hint, subject, card_cls="form-card"):
               <p class="help">Attach a photo or document of the job (max 5 MB).</p>
             </div>
             <button type="submit" class="btn btn-red btn-block">Submit</button>
+            <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
           </form>"""
 
 def page_hero(title, sub, extra="", photo=None):
@@ -883,6 +884,7 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
             <p class="help">Please attach a photo or document that will help describe your job (max 5 MB).</p>
           </div>
           <button type="submit" class="btn btn-red btn-block">Submit</button>
+          <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
         </form>
 
         <aside class="side-panel">
@@ -1155,6 +1157,28 @@ thanks = page_hero("Thank You!", "Your request has been sent.") + f"""
       </div>
     </section>"""
 
+# ---------- Privacy ----------
+privacy = page_hero("Privacy", "How we handle the details you send us through this website.") + f"""
+
+    <section>
+      <div class="container narrow prose">
+        <p>HTB Electrical &amp; Air Conditioning Pty Ltd (&ldquo;HTB&rdquo;, &ldquo;we&rdquo;) respects your privacy. This notice explains what we collect through this website and how we use it.</p>
+        <h2>What we collect</h2>
+        <p>When you request a quote or contact us through the website, we collect the details you enter: your name, phone number, email address, the job address, the service you need, a description of the work and any photos or files you attach.</p>
+        <h2>How we use it</h2>
+        <p>We use your details to respond to your enquiry, prepare a quote and carry out and follow up on the work you ask us to do. We don't sell your information.</p>
+        <h2>How our forms work</h2>
+        <p>Our website forms are delivered to our business email by FormSubmit (formsubmit.co), a third-party form service. FormSubmit states that it keeps form submissions for 30 days, and its forms use Google reCAPTCHA to block spam. FormSubmit's own privacy policy explains how it handles data.</p>
+        <h2>Website analytics</h2>
+        <p>We use Google Analytics, through Google Tag Manager, to understand how visitors use our website, for example which pages are viewed and whether our phone number is tapped. This uses cookies. You can block cookies in your browser settings. Google's privacy policy explains how Google uses this data.</p>
+        <h2>Your choices</h2>
+        <p>You don't have to use our website forms. You can call us on <a href="{TEL}">{PHONE}</a> instead.</p>
+        <h2>Access and corrections</h2>
+        <p>To ask what information we hold about you, or to correct or delete it, call <a href="{TEL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+        <p class="updated">Last updated: December 2026</p>
+      </div>
+    </section>"""
+
 D = ("Licensed North Sydney electrician & air con installer: electrical installations, renovations, EV chargers, "
      "split & ducted systems. 24/7 emergencies.")
 
@@ -1188,6 +1212,8 @@ PAGES = [
      "Call HTB Electrical & Air Conditioning on " + PHONE + " (7am–7pm, emergency call-outs 24 hours) or send your enquiry. Licensed electrician in North Sydney.", contact, "contact.html"),
     ("quote.html", "Free Electrical &amp; Air Con Quote Sydney | HTB Electrical",
      "Request a free quote or booking for electrical or air conditioning work in Sydney. Attach photos and we'll get back to you fast.", quote_page, None),
+    ("privacy.html", "Privacy Notice | HTB Electrical &amp; Air Conditioning",
+     "How HTB Electrical & Air Conditioning collects and uses the details you send through the quote and contact forms on this website.", privacy, None),
     ("thanks.html", "Thank You | HTB Electrical &amp; Air Conditioning", "Thank you for your enquiry.", thanks, None),
     ("404.html", "Page Not Found | HTB Electrical &amp; Air Conditioning", "The page you were looking for could not be found.", not_found, None, '\n  <base href="/">'),
 ] + LANDING
