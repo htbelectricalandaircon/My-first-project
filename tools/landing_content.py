@@ -346,9 +346,9 @@ SERVICE_PAGES = [
     dict(
         slug="air-conditioning-service-repairs",
         name="Air Conditioning Service &amp; Repairs",
-        title="Air Conditioning Service &amp; Repairs Sydney | HTB Electrical",
-        desc="Air con not cooling, leaking or showing an error code? Split system and ducted air conditioning servicing and repairs across Sydney. Free quotes – 0403 116 368.",
-        h1="Air Conditioning Service &amp; Repairs in Sydney",
+        title="Air Conditioning Service &amp; Repairs North Sydney | HTB Electrical",
+        desc="Air con not cooling, leaking or showing an error code? Split system and ducted servicing and repairs in North Sydney and across Sydney. Call 0403 116 368.",
+        h1="Air Conditioning Service &amp; Repairs in North Sydney &amp; Sydney",
         sub="Keep your air conditioner running efficiently, and get it fixed fast when it stops working.",
         banner="banner-ac-service.jpg",
         quote_option="Air conditioning repairs",
