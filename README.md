@@ -29,3 +29,21 @@ python3 tools/seo_check.py .
 ```
 
 Set `GTM_ID` in `tools/build.py` only once the real Google Tag Manager container exists.
+
+## Updating the Google reviews
+
+The site does not sync with Google. The rating, the review count and the three quoted
+reviews are typed into `tools/build.py` by hand, so they need a manual refresh.
+
+Monthly, or when the client asks:
+
+1. Open the public Google Maps listing (the `GOOGLE_PROFILE` link) and read the rating
+   and review count Google shows.
+2. In `tools/build.py`, set `REVIEW_RATING` and `REVIEW_COUNT` to those figures, and
+   `REVIEWS_CHECKED` to today's date. The build prints a reminder once the check is more
+   than 35 days old.
+3. Only quote reviews that are visible publicly on Google, word for word. Show the
+   reviewer's first name and initial. Edit `REVIEWS` if one is removed or the client
+   wants a different one.
+4. Don't add review or rating schema, and don't add a paid review widget.
+5. Rebuild, run `tools/seo_check.py`, open a pull request and check the live site.

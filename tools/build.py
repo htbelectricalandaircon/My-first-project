@@ -12,8 +12,12 @@ LICENCE = "376869C"
 HOURS = "7am–7pm"
 SITE = "https://htbelectrical.com.au"
 GOOGLE_PROFILE = "https://www.google.com/maps?cid=14435020169673931568"
-# Google rating shown on the site. Check against the Google Business Profile before changing.
-REVIEW_COUNT = 349
+# Google rating and review count shown on the site. These are typed in by hand: nothing syncs
+# them from Google. Refresh them as described in README.md ("Updating the Google reviews"),
+# copying the figures Google shows publicly, then set REVIEWS_CHECKED to the date you checked.
+REVIEW_RATING = "5.0"
+REVIEW_COUNT = 353
+REVIEWS_CHECKED = "2026-12-06"
 # HTB container created 22 Nov 2026 in the agency Google account. Blank it to remove GTM from every page.
 GTM_ID = "GTM-NRD5MJCT"
 # Add the verified Facebook page URL here to include it in the business schema.
@@ -597,10 +601,10 @@ home = f"""    <section class="hero">
         <div>
           <span class="eyebrow"><span class="dot"></span>24/7 EMERGENCY CALL-OUTS</span>
           <h1>North Sydney Electrical &amp; Air Conditioning Specialists</h1>
-          <p class="lead">Family-owned electricians and air conditioning technicians, servicing homes and businesses across Sydney.</p>
+          <p class="lead">Family-owned electricians and air conditioning technicians, servicing homes and businesses across Sydney – from new installations to <a href="air-conditioning-service-repairs.html">air conditioning service &amp; repairs</a>.</p>
           <ul class="usp-list">
             <li><span class="usp-ico">{ico("bolt")}</span>Fast, local &amp; reliable</li>
-            <li><span class="usp-ico stars">{ico("star", "ico ico-fill")}</span><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener" class="usp-link">5.0-star Google rating – {REVIEW_COUNT} reviews</a></li>
+            <li><span class="usp-ico stars">{ico("star", "ico ico-fill")}</span><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener" class="usp-link">{REVIEW_RATING}-star Google rating – {REVIEW_COUNT} reviews</a></li>
             <li><span class="usp-ico">{ico("shield")}</span>Fully licensed &amp; insured</li>
           </ul>
           <div class="hero-actions">
@@ -617,9 +621,10 @@ home = f"""    <section class="hero">
     <div class="strip">
       <div class="container strip-inner">
         <span class="strip-label">Proudly servicing Sydney with:</span>
-        <span class="strip-item">{ico("bolt")}Electrical Installations &amp; Renovations</span>
-        <span class="strip-item">{ico("ev")}EV Chargers</span>
-        <span class="strip-item">{ico("aircon")}Split &amp; Ducted Air Conditioning Installation</span>
+        <a class="strip-item" href="electrical-installations.html">{ico("bolt")}Electrical Installations &amp; Renovations</a>
+        <a class="strip-item" href="ev-charger-installation.html">{ico("ev")}EV Chargers</a>
+        <a class="strip-item" href="air-conditioning-installation.html">{ico("aircon")}Split &amp; Ducted Air Conditioning Installation</a>
+        <a class="strip-item" href="air-conditioning-service-repairs.html">{ico("snow")}Air Conditioning Service &amp; Repairs</a>
       </div>
     </div>
 
@@ -671,7 +676,7 @@ home = f"""    <section class="hero">
         <div class="center">
           <h2 class="section-title">What Our Clients Say</h2>
           <div class="rating-badge">
-            <span class="rating-num">5.0</span>
+            <span class="rating-num">{REVIEW_RATING}</span>
             <span class="stars">{stars}</span>
             <span>from <strong>{REVIEW_COUNT} Google reviews</strong></span>
           </div>
@@ -940,7 +945,7 @@ def reviews_section(cls=""):
         <div class="center">
           <h2 class="section-title">What Our Clients Say</h2>
           <div class="rating-badge">
-            <span class="rating-num">5.0</span>
+            <span class="rating-num">{REVIEW_RATING}</span>
             <span class="stars">{stars}</span>
             <span>from <strong>{REVIEW_COUNT} Google reviews</strong></span>
           </div>
@@ -1241,3 +1246,6 @@ with open(_sitemap_path, "w", encoding="utf-8") as f:
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /docs/\nDisallow: /README.md\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built", len(PAGES), "pages + sitemap.xml + robots.txt")
+_reviews_age = (date.today() - date.fromisoformat(REVIEWS_CHECKED)).days
+if _reviews_age > 35:
+    print(f"reminder: the Google review count ({REVIEW_COUNT}) was last checked {_reviews_age} days ago; see README.md")
