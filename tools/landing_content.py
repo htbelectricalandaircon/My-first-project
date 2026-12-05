@@ -191,7 +191,7 @@ SERVICE_PAGES = [
         quote_option="EV charger installation",
         intro=[
             "A dedicated wall charger lets you charge your electric vehicle much faster than a normal power point, and it's designed to handle the load safely every night. We install Tesla wall connectors and other popular brands in houses, apartment car spaces and business premises across Sydney.",
-            "Before quoting, we check your switchboard and electricity supply to work out the best charger for your home, and whether any extra work is needed. You get one licensed electrician for the whole job – the new circuit, the charger, any switchboard work and the compliance certificate.",
+            "Before quoting, we check your switchboard and electricity supply to work out the best charger for your home, and whether any extra work is needed. You get one licensed electrician for the whole job – the new circuit, the charger and any switchboard work.",
         ],
         list_title="What's included",
         items=[
@@ -200,7 +200,6 @@ SERVICE_PAGES = [
             "A dedicated circuit and protection for the charger",
             "Neat cable runs, including to apartment car spaces where approved",
             "Setup and testing of the charger with you",
-            "Certificate of Compliance for Electrical Work",
         ],
         safety=None,
         work=["work-ev-charger.jpg", "job-ceiling-cabling.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-led-stairs.jpg"],
@@ -209,7 +208,7 @@ SERVICE_PAGES = [
             ("Can you install an EV charger in my apartment building?", "Often, yes. Apartment installs usually need strata approval and a way to measure your usage. We can provide the details your strata or building manager needs."),
             ("Do I need a switchboard upgrade?", "Not always. We check your board and supply first, and only recommend changes if they're needed to run the charger safely."),
             ("Which brands do you install?", "We install Tesla wall connectors and other common EV chargers. If you've already bought a charger, we can install it."),
-            ("Can you install a Tesla home charger?", "Yes. A Tesla Wall Connector is installed like other wall chargers: we check your switchboard and supply, run a dedicated circuit with its own protection, mount and set up the charger, and provide the Certificate of Compliance for Electrical Work. Apartment car spaces usually need strata approval first."),
+            ("Can you install a Tesla home charger?", "Yes. A Tesla Wall Connector is installed like other wall chargers: we check your switchboard and supply, run a dedicated circuit with its own protection, then mount, set up and test the charger. Apartment car spaces usually need strata approval first."),
             ("How much does it cost?", "It depends on the charger and how far it is from your switchboard. Send us a photo of your switchboard and where you'd like the charger, and we'll give you a quote."),
         ],
         related=["switchboard-upgrades", "electrical-installations", "renovation-electrician"],
