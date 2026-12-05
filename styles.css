@@ -249,6 +249,9 @@ section { padding: 64px 0; }
 .strip-label { color: var(--muted); font-weight: 600; }
 .strip-item { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 1.08rem; }
 .strip-item .ico { color: var(--red); }
+a.strip-item { text-decoration: none; }
+a.strip-item:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero .lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 
 /* Service category cards */
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
