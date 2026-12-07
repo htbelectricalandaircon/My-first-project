@@ -16,8 +16,8 @@ GOOGLE_PROFILE = "https://www.google.com/maps?cid=14435020169673931568"
 # them from Google. Refresh them as described in README.md ("Updating the Google reviews"),
 # copying the figures Google shows publicly, then set REVIEWS_CHECKED to the date you checked.
 REVIEW_RATING = "5.0"
-REVIEW_COUNT = 353
-REVIEWS_CHECKED = "2026-12-06"
+REVIEW_COUNT = 352
+REVIEWS_CHECKED = "2026-12-08"
 # HTB container created 22 Nov 2026 in the agency Google account. Blank it to remove GTM from every page.
 GTM_ID = "GTM-NRD5MJCT"
 # Add the verified Facebook page URL here to include it in the business schema.
