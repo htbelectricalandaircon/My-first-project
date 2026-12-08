@@ -515,8 +515,21 @@ NEW_JOB_PHOTOS = [
     ("job-ac-indoor-unit.jpg", "Split system indoor unit", "HTB technician working on a wall-mounted split system indoor unit"),
     ("job-ac-refrigerant-gauges.jpg", "Checking refrigerant pressures", "HTB technician reading refrigerant gauges connected to an outdoor air conditioning unit"),
 ]
+# Job photos sent by Tony on 2 Dec 2026. The client asked (7 Dec) for them on the website and
+# Google profile and the owner authorised publication on 8 Dec. Privacy edits (blurred home
+# interior, fridge note, neighbouring house) are baked into these files. Not held back.
+DEC_JOB_PHOTOS = [
+    ("job-tony-split-outdoor-unit.jpg", "Split system outdoor unit installation", "Tony from HTB connecting a Daikin split system outdoor unit on a balcony"),
+    ("job-ac-controller-install.jpg", "Air conditioning wall controller", "HTB technician in uniform fitting an air conditioning wall controller"),
+    ("job-floor-console-ac.jpg", "Floor console air conditioner", "Tony from HTB beside a newly installed floor console air conditioner"),
+    ("job-split-system-service.jpg", "Split system clean and service", "HTB technician cleaning the inside of a split system indoor unit during a service"),
+    ("job-split-coil-clean.jpg", "Split system coil clean", "Split system indoor unit opened up with a wash bag fitted for a coil clean"),
+    ("job-wall-oven-install.jpg", "Wall oven connection", "HTB electrician connecting a built-in wall oven in a kitchen"),
+    ("job-kitchen-power-point.jpg", "Kitchen power point", "HTB electrician fitting a double power point on a kitchen splashback"),
+    ("job-ducted-filter-service.jpg", "Ducted air conditioning filter service", "HTB technician servicing the filter and return air grille of a ducted air conditioning system"),
+]
 PENDING_PHOTOS = {f for f, _, _ in NEW_JOB_PHOTOS}
-PHOTO_ALT = {f: a for f, _, a in NEW_JOB_PHOTOS}
+PHOTO_ALT = {f: a for f, _, a in NEW_JOB_PHOTOS + DEC_JOB_PHOTOS}
 
 def visible(files):
     return [f for f in files if not (HOLD_PENDING and f in PENDING_PHOTOS)]
@@ -915,6 +928,8 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
 
 # ---------- Service & suburb landing pages ----------
 WORK_CAPTION = dict(WORK)
+# December job photos appear only on the service pages that list them, not in the site-wide galleries.
+WORK_CAPTION.update({f: c for f, c, _ in DEC_JOB_PHOTOS})
 
 def ld(data):
     return '\n  <script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n  </script>"

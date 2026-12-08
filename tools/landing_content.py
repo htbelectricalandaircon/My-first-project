@@ -29,7 +29,7 @@ SERVICE_PAGES = [
         ],
         safety=None,
         areas=True,
-        work=["job-power-point.jpg", "job-ceiling-cabling.jpg", "job-deck-downlight.jpg", "job-pendant-light.jpg", "work-downlights.jpg", "work-cooktop.jpg", "work-led-stairs.jpg", "work-tv-mount.jpg"],
+        work=["job-wall-oven-install.jpg", "job-kitchen-power-point.jpg", "job-power-point.jpg", "job-ceiling-cabling.jpg", "job-deck-downlight.jpg", "job-pendant-light.jpg", "work-downlights.jpg", "work-cooktop.jpg", "work-led-stairs.jpg", "work-tv-mount.jpg"],
         quote_tips=["A photo of the area where you need the work", "A photo of your switchboard with the door open", "The make and model of any appliance to be connected", "Whether it's a house, apartment or business"],
         faqs=[
             ("Can you add power points to an existing room?", "Yes. We check the circuit and your switchboard first, then add or relocate power points, including USB and outdoor power points."),
@@ -103,7 +103,7 @@ SERVICE_PAGES = [
         ],
         safety=None,
         areas=True,
-        work=["job-ac-outdoor-unit.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
+        work=["job-tony-split-outdoor-unit.jpg", "job-ac-controller-install.jpg", "job-floor-console-ac.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
         quote_tips=["Which rooms you'd like to heat and cool", "Photos of the rooms and where an outdoor unit could go", "A photo of your switchboard with the door open", "Whether it's a house, apartment or business, and if it's a strata building"],
         faqs=[
             ("Should I choose a split system or ducted air conditioning?", "Split systems suit individual rooms and cost less up front. Ducted suits whole-home comfort with no wall units, and zoning lets you heat or cool only the rooms you use. We look at your home and explain the options honestly."),
@@ -301,7 +301,7 @@ SERVICE_PAGES = [
             "Removal of your old unit if you're replacing one",
         ],
         safety=None,
-        work=["job-ac-outdoor-unit.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "work-switchboard.jpg", "work-ceiling-fan.jpg", "work-commercial.jpg"],
+        work=["job-tony-split-outdoor-unit.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "work-switchboard.jpg", "work-ceiling-fan.jpg", "work-commercial.jpg"],
         quote_tips=["Photos of the room and the wall for the indoor unit", "A photo of where the outdoor unit could go", "The rough size of the room and which way it faces", "A photo of your switchboard, and whether it's a strata building"],
         faqs=[
             ("What size air conditioner do I need?", "It depends on the size of the room, ceiling height, insulation, windows and which way the room faces. We assess the space and recommend a size that will run efficiently."),
@@ -334,7 +334,7 @@ SERVICE_PAGES = [
             "Testing, commissioning and a full handover",
         ],
         safety=None,
-        work=["work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "job-ac-outdoor-unit.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-downlights.jpg"],
+        work=["job-ducted-filter-service.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "job-ac-outdoor-unit.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-downlights.jpg"],
         quote_tips=["A floor plan, or a list of the rooms to heat and cool", "Photos of the roof space access, if you can", "A photo of your switchboard with the door open", "Which rooms you'd like grouped into each zone"],
         faqs=[
             ("Is ducted better than split systems?", "Ducted suits whole-home comfort and a clean look with no wall units. Split systems cost less up front and are great for individual rooms. We'll explain the options honestly for your home."),
@@ -367,7 +367,7 @@ SERVICE_PAGES = [
             "Power and circuit faults to the air conditioner",
         ],
         safety=None,
-        work=["job-ac-indoor-unit.jpg", "job-ac-refrigerant-gauges.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
+        work=["job-split-system-service.jpg", "job-split-coil-clean.jpg", "job-ducted-filter-service.jpg", "job-ac-indoor-unit.jpg", "job-ac-refrigerant-gauges.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
         faqs=[
             ("How often should my air conditioner be serviced?", "For most homes we recommend a service once a year, ideally before summer. Clean the filters yourself every few months between services."),
             ("Why is my air conditioner leaking water?", "The most common cause is a blocked drain line or very dirty filters and coils. Turn the unit off and call us – it's usually a straightforward fix."),
