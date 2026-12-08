@@ -189,6 +189,13 @@ def business_schema():
                     "addressRegion": "NSW", "postalCode": "2060", "addressCountry": "AU"},
         "geo": {"@type": "GeoCoordinates", "latitude": -33.8390, "longitude": 151.2072},
         "hasMap": GOOGLE_PROFILE,
+        # Standard hours as confirmed by Tracey on 7 Dec 2026 and set on the Google Business Profile on
+        # 8 Dec (every day; the profile already listed all seven days). Emergency call-outs (24 hours)
+        # are described in the page copy, not as opening hours.
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+                                       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday",
+                                                     "Friday", "Saturday", "Sunday"],
+                                       "opens": "07:00", "closes": "19:00"}],
         "sameAs": [u for u in (GOOGLE_PROFILE, FACEBOOK_URL) if u],
         "areaServed": [{"@type": "City", "name": "Sydney"}] +
                       [{"@type": "Place", "name": f"{sub} NSW"} for _, subs in REGIONS for sub in subs],
