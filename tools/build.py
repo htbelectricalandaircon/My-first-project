@@ -1146,7 +1146,7 @@ for sp in SUBURB_PAGES:
         </div>
       </div>
     </section>
-{work_section(["work-split-system.jpg", "work-switchboard.jpg", "work-ev-charger.jpg", "work-downlights.jpg"])}
+{work_section(sp.get("work") or ["work-split-system.jpg", "work-switchboard.jpg", "work-ev-charger.jpg", "work-downlights.jpg"])}
 {reviews_section(' class="bg-soft"')}
 
     <section>
