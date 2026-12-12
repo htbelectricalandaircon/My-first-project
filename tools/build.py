@@ -352,6 +352,7 @@ def hidden_fields(subject):
     return f"""<input type="hidden" name="_subject" value="{subject}">
             <input type="hidden" name="_next" value="{SITE}/thanks.html">
             <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-label="Leave this field empty">"""
 
 def short_form(p, heading, hint, subject, card_cls="form-card"):
@@ -1198,7 +1199,7 @@ privacy = page_hero("Privacy", "How we handle the details you send us through th
         <h2>How we use it</h2>
         <p>We use your details to respond to your enquiry, prepare a quote and carry out and follow up on the work you ask us to do. We don't sell your information.</p>
         <h2>How our forms work</h2>
-        <p>Our website forms are delivered to our business email by FormSubmit (formsubmit.co), a third-party form service. FormSubmit states that it keeps form submissions for 30 days, and its forms use Google reCAPTCHA to block spam. FormSubmit's own privacy policy explains how it handles data.</p>
+        <p>Our website forms are delivered to our business email by FormSubmit (formsubmit.co), a third-party form service. FormSubmit states that it keeps form submissions for 30 days. Our forms use a hidden spam filter rather than a reCAPTCHA check. FormSubmit's own privacy policy explains how it handles data.</p>
         <h2>Website analytics</h2>
         <p>We use Google Analytics, through Google Tag Manager, to understand how visitors use our website, for example which pages are viewed and whether our phone number is tapped. This uses cookies. You can block cookies in your browser settings. Google's privacy policy explains how Google uses this data.</p>
         <h2>Your choices</h2>
