@@ -735,3 +735,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .form-privacy a { color: var(--navy); text-decoration: underline; }
 .foot-bottom a { color: rgba(255,255,255,0.85); }
 .prose .updated { color: var(--muted); font-size: 0.9rem; margin-top: 24px; }
+
+/* Christmas break notice (shown by site.js between its dates) */
+.holiday-notice { background: var(--navy-dark); color: var(--white); font-size: 0.95rem; line-height: 1.45; padding: 10px 0; text-align: center; }
+.holiday-notice a { color: var(--white); font-weight: 700; text-decoration: underline; }
+.holiday-notice[hidden], .holiday-thanks[hidden] { display: none; }
+.holiday-thanks { max-width: 640px; margin: 0 auto 24px; font-weight: 600; }
