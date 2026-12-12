@@ -70,7 +70,7 @@ ITEM_PAGE = {
     "Split System Installation": "split-system-air-conditioning-installation",
     "Air Conditioner Replacement": "split-system-air-conditioning-installation",
     "Ducted Air Conditioning Installation": "ducted-air-conditioning-installation",
-    "Dedicated Power Circuits": "air-conditioning-installation",
+    "Dedicated Power Circuits": "electrical-installations",
     "Servicing & Maintenance": "air-conditioning-service-repairs",
     "Air Conditioning Repairs": "air-conditioning-service-repairs",
 }
