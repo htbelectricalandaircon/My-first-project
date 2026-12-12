@@ -1165,7 +1165,7 @@ for sp in SUBURB_PAGES:
     </section>
 
 {CTA}"""
-    title = f"Electrician {n} {sp['postcode']} &amp; Air Con | HTB Electrical"
+    title = sp.get("title") or f"Electrician {n} {sp['postcode']} &amp; Air Con | HTB Electrical"
     desc = sp.get("desc") or f"Licensed {n} electrician & air con installer. Electrical installations, renovations, EV chargers, split & ducted air con. 24/7 emergencies. {PHONE}."
     head = ld({"@context": "https://schema.org", "@type": "Service",
                "name": f"Electrician and air conditioning in {n}", "serviceType": "Electrician", "url": page_url(fn),
