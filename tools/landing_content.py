@@ -7,7 +7,7 @@ SERVICE_PAGES = [
     dict(
         slug="electrical-installations",
         name="Electrical Installations",
-        title="Electrical Installations North Sydney | HTB Electrical",
+        title="Electrical Installations &amp; Power Points North Sydney | HTB",
         desc="Power points, lighting, circuits and appliance connections installed by a licensed North Sydney electrician. Free quotes – call 0403 116 368.",
         h1="Electrical Installations in North Sydney &amp; Sydney",
         sub="New power points, lighting, circuits and appliance connections – installed neatly and safely by a licensed electrician.",
@@ -33,6 +33,7 @@ SERVICE_PAGES = [
         quote_tips=["A photo of the area where you need the work", "A photo of your switchboard with the door open", "The make and model of any appliance to be connected", "Whether it's a house, apartment or business"],
         faqs=[
             ("Can you add power points to an existing room?", "Yes. We check the circuit and your switchboard first, then add or relocate power points, including USB and outdoor power points."),
+            ("Can you add a power point and TV point for a wall-mounted TV?", "Yes. We can add a power point and a TV or data point behind where the TV will hang, so the cables don't run down the wall. We check the wall first and tell you what's possible."),
             ("Do I need a new circuit for my cooktop or oven?", "Many cooktops and ovens need a dedicated circuit. We check the appliance requirements and your switchboard and tell you before any work starts."),
             ("Will my switchboard cope with extra circuits?", "Not always. Air conditioning, an induction cooktop or an EV charger can add more load than an older board was designed for. We check your board and supply first and only recommend an upgrade if it's needed."),
             ("Do you do electrical work for businesses?", "Yes. We look after homes, apartments and businesses, from a single power point to new lighting and data points for an office."),
@@ -43,9 +44,9 @@ SERVICE_PAGES = [
     dict(
         slug="renovation-electrician",
         name="Renovation Electrical Work",
-        title="Renovation Electrician North Sydney | HTB Electrical",
+        title="Kitchen &amp; Bathroom Renovation Electrician North Sydney | HTB",
         desc="Planning, rough-in and fit-off for kitchen, bathroom and whole-home renovations by a licensed North Sydney electrician. Free quotes – 0403 116 368.",
-        h1="Electrical Work for Renovations in North Sydney &amp; Sydney",
+        h1="Renovation Electrician in North Sydney &amp; Sydney",
         sub="Kitchen, bathroom and whole-home renovations – planned with you, roughed in before the walls close and fitted off at the end.",
         banner="banner-electrical.jpg",
         quote_option="Renovation electrical work",
@@ -69,6 +70,7 @@ SERVICE_PAGES = [
         quote_tips=["Your plans, or a sketch of the new layout", "The stage your renovation is at", "A photo of your switchboard with the door open", "Any appliances you've chosen, such as the cooktop and oven"],
         faqs=[
             ("When should I involve an electrician in my renovation?", "Before the walls and ceilings are closed in. Planning early means cabling can be run during the rough-in stage, which is usually simpler and neater than adding it later."),
+            ("What electrical work does a bathroom renovation need?", "Usually new lighting and power points, an exhaust fan, and often a heated towel rail or a backlit mirror. We plan the positions with you so the cabling goes in at rough-in, before the walls are tiled."),
             ("What is the difference between rough-in and fit-off?", "Rough-in is when cabling is run through the walls and ceilings while they are still open. Fit-off happens near the end, when the power points, switches, lights and fans are installed and connected."),
             ("Will my switchboard cope with a new kitchen?", "Not always. We check your switchboard and supply and only recommend an upgrade if it's needed for the new appliances."),
             ("Can air conditioning be part of my renovation?", "Yes. Tony is a licensed electrician and an air conditioning technician, so we can install split system or ducted air conditioning and the power circuit it needs."),
@@ -79,14 +81,14 @@ SERVICE_PAGES = [
     dict(
         slug="air-conditioning-installation",
         name="Air Conditioning Installation",
-        title="Air Conditioning Installation North Sydney | HTB Electrical",
-        desc="Split system and ducted air conditioning installation in North Sydney, with the power circuit done by our own licensed electrician. Free quotes – 0403 116 368.",
-        h1="Air Conditioning Installation in North Sydney &amp; Sydney",
+        title="Air Conditioning Installation Sydney | HTB Electrical",
+        desc="Split system and ducted aircon installed across Sydney, including the Inner West and Northern Beaches, with the power circuit done by our licensed electrician.",
+        h1="Air Conditioning Installation Across Sydney",
         sub="Split system or ducted air conditioning, chosen for your home and installed with the power circuit it needs – one call covers the lot.",
         banner="banner-ac-installation.jpg",
         quote_option="Air conditioning installation",
         intro=[
-            "Choosing air conditioning starts with how you use your home. HTB Electrical &amp; Air Conditioning installs split system and ducted air conditioning for homes, apartments and businesses across North Sydney and greater Sydney, and we help you work out which suits your space before you spend anything.",
+            "Choosing air conditioning starts with how you use your home. HTB Electrical &amp; Air Conditioning installs split system and ducted air conditioning for homes, apartments and businesses across North Sydney and greater Sydney, and we help you work out which suits your space before you spend anything. That includes the Lower North Shore, the Inner West and the Northern Beaches.",
             "A <a href=\"split-system-air-conditioning-installation.html\">split system</a> heats and cools one room or area and is the quickest and most affordable way to add air conditioning. <a href=\"ducted-air-conditioning-installation.html\">Ducted air conditioning</a> heats and cools the whole home from one hidden indoor unit, with zoning so you only run the rooms you're using. Many homes use a mix of both.",
             "Air conditioning needs the right electrical supply, and that's where many installs get complicated. Tony is both a licensed electrician and an air conditioning technician, so we check your switchboard, install the dedicated power circuit and fit the system ourselves – no second trade to organise.",
         ],
@@ -106,6 +108,7 @@ SERVICE_PAGES = [
         work=["job-tony-split-outdoor-unit.jpg", "job-ac-controller-install.jpg", "job-floor-console-ac.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "job-ac-refrigerant-gauges.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
         quote_tips=["Which rooms you'd like to heat and cool", "Photos of the rooms and where an outdoor unit could go", "A photo of your switchboard with the door open", "Whether it's a house, apartment or business, and if it's a strata building"],
         faqs=[
+            ("Can you install an air conditioner I've already bought?", "Yes. We can supply the system, or install one you've already bought. We check the model, where the indoor and outdoor units will go and your switchboard before quoting, and install the power circuit it needs."),
             ("Should I choose a split system or ducted air conditioning?", "Split systems suit individual rooms and cost less up front. Ducted suits whole-home comfort with no wall units, and zoning lets you heat or cool only the rooms you use. We look at your home and explain the options honestly."),
             ("Do I need a new power circuit for air conditioning?", "Most systems need a dedicated circuit. Because we're licensed electricians as well as air conditioning technicians, we check your switchboard and install the circuit as part of the job."),
             ("Can you install air conditioning during a renovation?", "Yes. Planning it early means the power circuit and pipework can go in before the walls are closed. See our <a href=\"renovation-electrician.html\">renovation electrical work</a> page."),
