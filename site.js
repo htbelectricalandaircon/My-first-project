@@ -6,12 +6,21 @@ menuBtn.addEventListener("click", function () {
   menuBtn.setAttribute("aria-expanded", open);
 });
 
-// Floating call button appears once the visitor scrolls down
+// Floating call button appears whenever the page's own call button is not on screen
 var floatBtn = document.getElementById("call-float");
+var heroCall = Array.prototype.filter.call(document.querySelectorAll("a.btn[href^='tel:']"), function (a) {
+  return a !== floatBtn && a.offsetParent !== null;
+})[0];
 function updateFloat() {
-  floatBtn.classList.toggle("show", window.scrollY > 450);
+  var show = window.scrollY > 450;
+  if (heroCall) {
+    var r = heroCall.getBoundingClientRect();
+    show = r.bottom < 0 || r.top > window.innerHeight - 8;
+  }
+  floatBtn.classList.toggle("show", show);
 }
 window.addEventListener("scroll", updateFloat, { passive: true });
+window.addEventListener("resize", updateFloat);
 updateFloat();
 
 // Pre-select the service when arriving from a "Get a quote" button (quote.html?service=...)

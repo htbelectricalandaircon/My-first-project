@@ -741,3 +741,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .holiday-notice a { color: var(--white); font-weight: 700; text-decoration: underline; }
 .holiday-notice[hidden], .holiday-thanks[hidden] { display: none; }
 .holiday-thanks { max-width: 640px; margin: 0 auto 24px; font-weight: 600; }
+
+/* Floating call button on larger screens: compact, bottom right */
+@media (min-width: 641px) {
+  .call-float { display: flex; left: auto; right: 24px; bottom: 24px; }
+}
