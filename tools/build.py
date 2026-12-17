@@ -258,16 +258,19 @@ def page(filename, title, description, body, active=None, extra_head=""):
   <a class="skip-link" href="#main">Skip to main content</a>
 {ICONS}
 
+  <div class="holiday-notice" data-show-from="2026-12-16" data-show-to="2026-12-30" hidden>
+    <div class="container"><strong>Christmas break:</strong> we're closed for on-site work from 23 to 30 December. Calls, messages and online enquiries are still answered, and work resumes on 31 December. <a href="contact.html">Contact us</a></div>
+  </div>
   <div class="topbar">
     <div class="ticker">
       <div class="ticker-track">
         <div class="ticker-group">
-          <span>{ico("clock")}<strong>Open 7am–7pm · 24/7 emergency call-outs</strong></span>
+          <span>{ico("clock")}<strong data-closure-text="Christmas break 23 to 30 Dec · enquiries still answered">Open 7am–7pm · 24/7 emergency call-outs</strong></span>
           <a href="mailto:{EMAIL}">{ico("mail")}{EMAIL}</a>
           <a href="{TEL}">{ico("phone")}<strong>{PHONE}</strong></a>
         </div>
         <div class="ticker-group" aria-hidden="true">
-          <span>{ico("clock")}<strong>Open 7am–7pm · 24/7 emergency call-outs</strong></span>
+          <span>{ico("clock")}<strong data-closure-text="Christmas break 23 to 30 Dec · enquiries still answered">Open 7am–7pm · 24/7 emergency call-outs</strong></span>
           <a tabindex="-1" href="mailto:{EMAIL}">{ico("mail")}{EMAIL}</a>
           <a tabindex="-1" href="{TEL}">{ico("phone")}<strong>{PHONE}</strong></a>
         </div>
@@ -320,7 +323,7 @@ def page(filename, title, description, body, active=None, extra_head=""):
           <ul>
             <li><a class="line" href="{TEL}">{ico("phone")}{PHONE}</a></li>
             <li><a class="line" href="mailto:{EMAIL}">{ico("mail")}{EMAIL}</a></li>
-            <li class="line">{ico("clock")}Open 7am–7pm · 24/7 emergency call-outs</li>
+            <li class="line">{ico("clock")}<span data-closure-text="Christmas break 23 to 30 Dec · enquiries still answered">Open 7am–7pm · 24/7 emergency call-outs</span></li>
             <li class="line">{ico("pin")}North Sydney NSW</li>
             <li><a href="quote.html">Get a Quote or Booking</a></li>
             <li><a href="{GOOGLE_REVIEW}" target="_blank" rel="noopener">Review us on Google</a></li>
@@ -407,7 +410,7 @@ def page_hero(title, sub, extra="", photo=None):
 CTA = f"""    <div class="cta">
       <div class="container">
         <h2>Need an electrician or air conditioning technician?</h2>
-        <p>Open 7am–7pm, with emergency call-outs available 24 hours.</p>
+        <p data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">Open 7am–7pm, with emergency call-outs available 24 hours.</p>
         <div class="actions">
           <a href="{TEL}" class="btn btn-white">{ico("phone")}Call {PHONE}</a>
           <a href="quote.html" class="btn btn-outline">Get a Free Quote</a>
@@ -619,7 +622,7 @@ review_cards = "".join(f"""
 home = f"""    <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow"><span class="dot"></span>24/7 EMERGENCY CALL-OUTS</span>
+          <span class="eyebrow"><span class="dot"></span><span data-closure-text="CHRISTMAS BREAK 23 TO 30 DEC">24/7 EMERGENCY CALL-OUTS</span></span>
           <h1>North Sydney Electrical &amp; Air Conditioning Specialists</h1>
           <p class="lead">Family-owned electricians and air conditioning technicians, servicing homes and businesses across Sydney – from new installations to <a href="air-conditioning-service-repairs.html">air conditioning service &amp; repairs</a>.</p>
           <ul class="usp-list">
@@ -802,7 +805,7 @@ about = page_hero("About Us", "The best &amp; trusted in North Sydney.", photo="
           </div>
           <div class="value">
             <div class="icon-wrap">{ico("bolt")}</div>
-            <div><h3>Fast, Local &amp; Reliable</h3><p>Open 7am–7pm, with 24-hour emergency call-outs.</p></div>
+            <div><h3>Fast, Local &amp; Reliable</h3><p data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">Open 7am–7pm, with 24-hour emergency call-outs.</p></div>
           </div>
           <div class="value">
             <div class="icon-wrap">{ico("shield")}</div>
@@ -856,7 +859,7 @@ contact = page_hero("Contact Us", "We're always happy to hear from you.", photo=
             </a>
             <div class="contact-line">
               <div class="icon-wrap">{ico("clock")}</div>
-              <div><div class="label">Open hours</div><div class="value">7am–7pm · Emergency call-outs 24 hours</div></div>
+              <div><div class="label">Open hours</div><div class="value" data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</div></div>
             </div>
           </div>
           <a href="quote.html" class="btn btn-red">Request a quote or booking here</a>
@@ -920,7 +923,7 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
           <p>We're always happy to hear from you.</p>
           <a class="line" href="{TEL}">{ico("phone")}<span><small>Call us on</small>{PHONE}</span></a>
           <a class="line" href="mailto:{EMAIL}">{ico("mail")}<span><small>Email</small>{EMAIL}</span></a>
-          <p class="line" style="display:flex;gap:12px;align-items:center;font-weight:700;margin:0">{ico("clock")}<span><small>Open hours</small>7am–7pm · Emergency call-outs 24 hours</span></p>
+          <p class="line" style="display:flex;gap:12px;align-items:center;font-weight:700;margin:0">{ico("clock")}<span><small>Open hours</small><span data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</span></span></p>
         </aside>
       </div>
     </section>"""
@@ -1031,7 +1034,7 @@ for sp in SERVICE_PAGES:
           <ul class="tick-list">
             <li>{ico('check')}<span>Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</span></li>
             <li>{ico('check')}Family-owned North Sydney business with more than 10 years' experience</li>
-            <li>{ico('check')}Open 7am–7pm, with 24-hour emergency call-outs</li>
+            <li>{ico('check')}<span data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">Open 7am–7pm, with 24-hour emergency call-outs</span></li>
             <li>{ico('check')}Clear, upfront pricing and honest advice</li>
             <li>{ico('check')}We leave your home clean and tidy</li>
           </ul>
@@ -1116,7 +1119,7 @@ for sp in SUBURB_PAGES:
               <a class="more" href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]} in {n} →</a>
             </div>""" for slug, ic, d in services_here)
     body = page_hero(f"Electrician &amp; Air Conditioning in {n}",
-                     f"Licensed local electrician and air conditioning technician servicing {n} NSW {sp['postcode']} – emergency call-outs 24 hours.",
+                     f"Licensed local electrician and air conditioning technician servicing {n} NSW {sp['postcode']}<span data-closure-text='.'> – emergency call-outs 24 hours.</span>",
                      breadcrumb(*trail) + hero_actions(), "page-locations.jpg") + f"""
 
     <section>
@@ -1180,6 +1183,7 @@ thanks = page_hero("Thank You!", "Your request has been sent.") + f"""
     <section>
       <div class="container center">
         <p class="big-text" style="margin-bottom:24px">We've received your details and will be in contact with you as soon as we can.<br>For anything urgent, please call us now.</p>
+        <p class="holiday-thanks" data-show-from="2026-12-16" data-show-to="2026-12-30" hidden>We're closed for on-site work from 23 to 30 December, but we're still replying to enquiries. Any work will be booked from 31 December.</p>
         <div class="hero-actions" style="justify-content:center">
           <a href="{TEL}" class="btn btn-red">{ico("phone")}Call {PHONE}</a>
           <a href="/" class="btn btn-navy-outline">Back to Home</a>

@@ -124,7 +124,7 @@ SERVICE_PAGES = [
         title="24/7 Emergency Electrician Sydney &amp; North Sydney | HTB Electrical",
         desc="Power out, safety switch tripping or burning smell? Licensed 24/7 emergency electrician in North Sydney and across Sydney. Call 0403 116 368.",
         h1="24/7 Emergency Electrician in Sydney",
-        sub="Power out, safety switch keeps tripping or something smells like it's burning? Call Tony any time, day or night.",
+        sub="<span data-closure-text='Calls are still answered over our Christmas break. We are closed for on-site work from 23 to 30 December, so we can&#39;t promise a call-out on those dates. If anyone is in danger, call 000.'>Power out, safety switch keeps tripping or something smells like it's burning? Call Tony any time, day or night.</span>",
         banner="banner-electrical.jpg",
         quote_option="Electrical repairs & fault finding",
         intro=[
