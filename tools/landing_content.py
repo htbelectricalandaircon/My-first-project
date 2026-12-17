@@ -134,9 +134,9 @@ SERVICE_PAGES = [
         list_title="Common emergency call-outs",
         items=[
             "Total or partial loss of power",
-            "Safety switch (RCD) or circuit breaker that keeps tripping",
+            "Safety switch (RCD) or circuit breaker that keeps tripping (an old board may need a <a href='switchboard-upgrades.html'>switchboard upgrade</a>)",
             "Burning smell, scorch marks or hot power points and switches",
-            "Sparking power points, switches or appliances",
+            "Sparking <a href='electrical-installations.html'>power points</a>, switches or appliances",
             "Flickering or dimming lights",
             "Storm or water damage to wiring",
             "Faulty hot water, oven or cooktop circuits",
@@ -145,6 +145,8 @@ SERVICE_PAGES = [
         work=["work-switchboard.jpg", "work-commercial.jpg", "work-cooktop.jpg", "work-downlights.jpg"],
         faqs=[
             ("Are you really available 24/7?", "For electrical emergencies, yes – call-outs are available 24 hours. Our standard hours for other work are 7am–7pm. Call 0403 116 368."),
+            ("Is it a problem at my place, or an outage in the street?", "Check whether your neighbours or the street lights are out too. If the whole street is dark it is likely to be a network outage, so call Ausgrid on 13 13 88. If it is only your home, call us. Stay at least 8 metres away from fallen powerlines, and if anyone is in danger call 000."),
+            ("What should I tell you when I call?", "Your suburb, whether the main switch is on or off, and what you can see, hear or smell. If a safety switch or circuit breaker has tripped, tell us which one and what was running at the time. Don't touch anything that is hot, wet or damaged."),
             ("Why does my safety switch keep tripping?", "A tripping safety switch usually means it has detected current leaking somewhere it shouldn't – often a faulty appliance, water in an outdoor power point or light, or damaged wiring. Try unplugging appliances on that circuit and resetting it. If it still trips, call us to find the fault."),
             ("Do you give a price before starting?", "Yes. Once we've found the problem we explain what needs to be done and the cost before any repair work goes ahead."),
             ("Do you work on apartments and strata buildings?", "Yes. We regularly work in apartments around North Sydney and the CBD and are happy to liaise with your building manager or strata."),
@@ -163,6 +165,7 @@ SERVICE_PAGES = [
         intro=[
             "Many older Sydney homes and apartments still run on ceramic fuses or a switchboard that was never designed for today's air conditioners, induction cooktops and EV chargers. An old board can cause nuisance tripping and blown fuses, and it may not have the safety switches that protect people from electric shock.",
             "We remove the old board and install a new switchboard with circuit breakers and RCD safety switches, neatly labelled so you know which circuit does what. Every job is completed to Australian Standards and you receive a Certificate of Compliance for Electrical Work.",
+            "We upgrade switchboards from our base in <a href='electrician-north-sydney.html'>North Sydney</a> and across <a href='electrician-crows-nest.html'>Crows Nest</a>, <a href='electrician-cammeray.html'>Cammeray</a>, <a href='electrician-mosman.html'>Mosman</a>, <a href='electrician-lane-cove.html'>Lane Cove</a> and <a href='electrician-willoughby.html'>Willoughby</a>.",
         ],
         list_title="Signs your switchboard needs an upgrade",
         items=[
@@ -179,6 +182,8 @@ SERVICE_PAGES = [
             ("How long does a switchboard upgrade take?", "Most homes are done within a day. The power will be off for part of that time – we'll let you know when so you can plan around it."),
             ("Do I need a switchboard upgrade for a new air conditioner or EV charger?", "Not always. We check your existing board and supply first and only recommend an upgrade if it's needed to run the new equipment safely."),
             ("What is an RCD safety switch?", "An RCD (residual current device) cuts the power in a fraction of a second if it detects current leaking to earth – for example through a person. They are one of the most important safety devices in a home."),
+            ("Is one safety switch enough for my home?", "Often not. Older homes and apartments can have one safety switch shared across several circuits, or circuits with none at all. We can check what your board has now and tell you whether anything should be added."),
+            ("My meter board is very old. Could it contain asbestos?", "It could. Some older meter boards and fuses contain asbestos, so don't drill, cut or sand the board or the panel behind it. Mention it when you call and send a photo with your enquiry, so it can be considered before any work is planned."),
             ("Will I get a compliance certificate?", "Yes. In NSW we issue a Certificate of Compliance for Electrical Work for switchboard upgrades."),
         ],
         related=["electrical-installations", "renovation-electrician", "ev-charger-installation"],
@@ -256,15 +261,16 @@ SERVICE_PAGES = [
     dict(
         slug="ceiling-fan-installation",
         name="Ceiling Fan Installation",
-        title="Ceiling Fan Installation North Sydney &amp; Sydney | HTB Electrical",
-        desc="Ceiling fan supply and installation, including fans with lights, new wiring and wall controls. Licensed North Sydney electrician. Free quotes – 0403 116 368.",
-        h1="Ceiling Fan Installation in Sydney",
+        title="Ceiling Fan &amp; Exhaust Fan Installation Sydney | HTB Electrical",
+        desc="Ceiling fans and bathroom, laundry or kitchen exhaust fans installed or replaced, with new wiring and controls. Licensed North Sydney electrician. 0403 116 368.",
+        h1="Ceiling Fan &amp; Exhaust Fan Installation in Sydney",
         sub="Stay cool for less with a quiet, efficient ceiling fan – installed safely with new wiring and wall controls if needed.",
         banner="banner-electrical.jpg",
         quote_option="Ceiling fan installation",
         intro=[
             "A ceiling fan is one of the cheapest ways to keep a room comfortable, and it works well alongside air conditioning so you can run the air con less. We install ceiling fans in bedrooms, living areas and outdoor alfresco spaces across Sydney.",
             "We can replace an existing light with a fan, run new wiring where there was no light before, and add a wall control or remote. Fans are securely mounted and balanced so they run quietly without wobbling.",
+            "We also install and replace exhaust fans in bathrooms, laundries and kitchens. If yours is noisy, slow to clear steam or has stopped working, we check the fan, its switch and the wiring, then tell you whether it needs a repair or a new unit.",
         ],
         list_title="What's included",
         items=[
@@ -274,11 +280,14 @@ SERVICE_PAGES = [
             "Wall controls, remotes and smart controls",
             "Indoor and outdoor (alfresco) fans",
             "Secure mounting and balancing for quiet running",
+            "Bathroom, laundry and kitchen exhaust fan installation and replacement",
         ],
         safety=None,
         work=["job-ceiling-fan-living.jpg", "job-ceiling-fan-bedroom.jpg", "work-ceiling-fan.jpg", "work-downlights.jpg", "work-pendants.jpg", "work-split-system.jpg"],
         faqs=[
             ("Can a fan go where my light is now?", "Usually, yes. We check the ceiling and fixing point and make sure it's strong enough to hold the fan safely."),
+            ("Do you replace bathroom exhaust fans?", "Yes. We replace noisy or failed bathroom and laundry exhaust fans and install new ones, including the wiring and switching. We look at where the fan can vent and explain what is involved before we start."),
+            ("Can the exhaust fan come on with the bathroom light?", "Yes. A fan can run from the light switch, have its own switch, or use a timer so it keeps running for a while after you leave. We'll set it up the way you prefer."),
             ("Can I have a fan with a light?", "Yes. Many fans come with a built-in LED light, and we can wire it so the fan and light are controlled separately."),
             ("Can you install a fan on a raked ceiling?", "Yes, with the right mounting kit for the ceiling angle."),
         ],
@@ -361,7 +370,7 @@ SERVICE_PAGES = [
         quote_option="Air conditioning repairs",
         intro=[
             "A regular service keeps your air conditioner running efficiently, helps it last longer and keeps the air in your home cleaner. We clean the filters and coils and check the whole system, both indoors and out.",
-            "If your system has stopped cooling or heating, is leaking water, making strange noises or showing an error code, we'll diagnose the problem and explain your options. As licensed electricians we can also fix electrical faults that other technicians can't.",
+            "If your system has stopped cooling or heating, is leaking water, making strange noises or showing an error code, we'll diagnose the problem and explain your options. As licensed electricians we can also fix electrical faults that other technicians can't, from <a href='switchboard-upgrades.html'>a switchboard that keeps tripping</a> to the circuit feeding your unit.",
         ],
         list_title="Common problems we fix",
         items=[
@@ -377,6 +386,7 @@ SERVICE_PAGES = [
         work=["job-split-system-service.jpg", "job-split-coil-clean.jpg", "job-ducted-filter-service.jpg", "job-ac-indoor-unit.jpg", "job-ac-refrigerant-gauges.jpg", "job-ac-outdoor-unit.jpg", "work-split-system.jpg", "work-switchboard.jpg", "work-commercial.jpg", "work-ceiling-fan.jpg"],
         faqs=[
             ("How often should my air conditioner be serviced?", "For most homes we recommend a service once a year, ideally before summer. Clean the filters yourself every few months between services."),
+            ("What should I send you before a repair visit?", "A photo of the error code and a photo of the model label on the indoor or outdoor unit, plus what the system is doing and when it started. You can attach photos to the enquiry form on this page, and they help us work out the likely fault before we arrive."),
             ("Why is my air conditioner leaking water?", "The most common cause is a blocked drain line or very dirty filters and coils. Turn the unit off and call us – it's usually a straightforward fix."),
             ("Do you repair ducted systems?", "Yes, we service and repair both split systems and ducted air conditioning, including the electrical side."),
             ("Is it worth repairing or should I replace it?", "We'll tell you honestly. If a repair makes sense we'll quote it; if the system is old and inefficient we'll explain the cost of replacing it so you can decide."),
@@ -402,6 +412,7 @@ SUBURB_PAGES = [
          faqs=[
              ("Can you work in my North Sydney apartment building?", "Yes. We're happy to liaise with your building manager or strata, and for air conditioning and EV chargers we can provide the details your strata needs for approval."),
              ("Do you work on offices and shops in North Sydney?", "Yes. As well as homes and apartments, we do electrical work for businesses, including power points, lighting and data points."),
+             ("I rent out a property in North Sydney. Can you look after the smoke alarms?", "Yes. In NSW a landlord must check that the smoke alarms work every year, and hardwired alarms need a licensed electrician. We install and replace smoke alarms, including hardwired ones, and can work in with your property manager or strata."),
          ],
          work=['job-kitchen-power-point.jpg', 'job-wall-oven-install.jpg', 'job-tony-split-outdoor-unit.jpg', 'work-ev-charger.jpg'],
          nearby=["Crows Nest", "Neutral Bay", "Kirribilli", "Cammeray", "Waverton", "Lavender Bay", "McMahons Point", "Wollstonecraft"]),
@@ -454,7 +465,7 @@ SUBURB_PAGES = [
          desc="Crows Nest 2065 electrician for terraces and apartments: lighting, home office data points, EV chargers in car spaces and kitchen appliances. 0403 116 368.",
          local="Crows Nest 2065 is just up the road from our North Sydney base, next to St Leonards, Wollstonecraft and Naremburn. It has terraces, newer apartments, and cafés and shops around Willoughby Road and the Five Ways.",
          homes="Terraces tend to be narrow and deep, so lighting and power point positions are worth planning carefully. In apartments, an EV charger in a car space usually needs strata approval and a way to measure your usage, and we can provide the details your strata or building manager needs.",
-         plan='Working from home? Data points, network cabling and extra power points for a home office are part of our <a href="electrical-installations.html">electrical installations</a>. If you\'re redoing a terrace kitchen, <a href="electrical-installations.html">electrical installations</a> cover the cooktop, oven, exhaust fan and bench lighting, and <a href="renovation-electrician.html">renovation electrical work</a> covers planning, rough-in and fit-off for larger projects.',
+         plan='Working from home? Data points, network cabling and extra power points for a home office are part of our <a href="electrical-installations.html">electrical installations</a>. If you\'re redoing a terrace kitchen, <a href="electrical-installations.html">electrical installations</a> cover the cooktop, oven, exhaust fan and bench lighting, and <a href="renovation-electrician.html">renovation electrical work</a> covers planning, rough-in and fit-off for larger projects. In an older terrace, a <a href="switchboard-upgrades.html">switchboard check</a> before adding air conditioning or an EV charger will also show whether your circuits have safety switches.',
          what="Terraces, newer apartments, cafés and shops in Crows Nest – small repairs to full installations.",
          focus=["ev-charger-installation", "electrical-installations", "lighting-installation", "air-conditioning-installation", "split-system-air-conditioning-installation"],
          faqs=[
@@ -462,7 +473,7 @@ SUBURB_PAGES = [
              ("Can you add data points for a home office?", "Yes. We install data points and network cabling for reliable internet in homes and offices, along with extra power points where you need them."),
          ],
          work=['work-ev-charger.jpg', 'job-kitchen-power-point.jpg', 'work-downlights.jpg', 'job-ac-controller-install.jpg'],
-         nearby=["North Sydney", "St Leonards", "Cammeray", "Wollstonecraft", "Naremburn", "Artarmon"]),
+         nearby=["North Sydney", "St Leonards", "Cammeray", "Wollstonecraft", "Naremburn", "Artarmon", "Willoughby", "Neutral Bay", "Lane Cove"]),
     dict(name="Cammeray", postcode="2062",
          desc="Cammeray 2062 electrician for family homes and apartments: switchboard checks, renovation wiring, EV chargers and split or ducted air con. 0403 116 368.",
          local="Cammeray 2062 is a short drive from our North Sydney base, between Crows Nest, Naremburn and Northbridge. Its streets near Miller Street and Cammeray Golf Course mix family homes with apartments.",
@@ -515,6 +526,14 @@ SUBURB_PAGES = [
          nearby=["Greenwich", "Longueville", "Riverview", "Northwood", "St Leonards", "Artarmon", "Crows Nest", "Chatswood"]),
     dict(name="Willoughby", postcode="2068",
          local="Willoughby and nearby Castlecrag and Northbridge have many established family homes, often with original switchboards and wiring.",
+         desc="Willoughby 2068 electrician and air con technician: switchboard and safety switch upgrades, renovation wiring, ducted and split systems. 0403 116 368.",
+         plan='Renovating or extending? <a href="renovation-electrician.html">Renovation electrical work</a> is simplest to plan before the walls are closed in. If the house still has ceramic fuses or no safety switches, start with a <a href="switchboard-upgrades.html">switchboard upgrade</a> check. For cooling, larger homes often suit <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>, while a single room or a home office usually suits a <a href="split-system-air-conditioning-installation.html">split system</a>.',
+         what="Family homes, renovations and apartments in Willoughby, Castlecrag and Northbridge, from small repairs to full installations.",
+         focus=["switchboard-upgrades", "renovation-electrician", "ducted-air-conditioning-installation", "split-system-air-conditioning-installation", "ev-charger-installation"],
+         faqs=[
+             ("Can you upgrade the switchboard as part of a Willoughby renovation?", "Yes. If the board needs updating for a new kitchen, air conditioning or an EV charger, we can plan it with the renovation wiring. We check the board and supply first and only recommend an upgrade if it's needed."),
+             ("Should I choose ducted or split system air conditioning for a Willoughby house?", "It depends on the house. Ducted suits whole-home cooling where there is roof or underfloor space for the ductwork, and split systems suit individual rooms. We'll look at the house and explain both options before you decide."),
+         ],
          homes="Common jobs include switchboard and safety switch upgrades, LED lighting, power points for renovations, and ducted or split system air conditioning.",
          nearby=["Chatswood", "Castlecrag", "Northbridge", "Naremburn", "Artarmon", "Middle Cove"]),
     dict(name="Manly", postcode="2095",

@@ -191,7 +191,12 @@ def business_schema():
         "hasMap": GOOGLE_PROFILE,
         # Standard hours as confirmed by Tracey on 7 Dec 2026 and set on the Google Business Profile on
         # 8 Dec (every day; the profile already listed all seven days). Emergency call-outs (24 hours)
-        # are described in the page copy, not as opening hours.
+        # are a separate emergency contact point, available 24 hours, not opening hours.
+        "contactPoint": {"@type": "ContactPoint", "contactType": "emergency", "telephone": "+61403116368",
+                         "hoursAvailable": {"@type": "OpeningHoursSpecification",
+                                            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday",
+                                                          "Friday", "Saturday", "Sunday"],
+                                            "opens": "00:00", "closes": "23:59"}},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
                                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday",
                                                      "Friday", "Saturday", "Sunday"],
@@ -377,7 +382,7 @@ def short_form(p, heading, hint, subject, card_cls="form-card"):
               </div>
             </div>
             <div class="field">
-              <label for="{p}-address">Address</label>
+              <label for="{p}-address">Suburb or address</label>
               <input id="{p}-address" name="address" type="text" autocomplete="street-address" required>
             </div>
             <div class="field">
@@ -859,7 +864,7 @@ contact = page_hero("Contact Us", "We're always happy to hear from you.", photo=
             </a>
             <div class="contact-line">
               <div class="icon-wrap">{ico("clock")}</div>
-              <div><div class="label">Open hours</div><div class="value" data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</div></div>
+              <div><div class="label">Standard hours</div><div class="value" data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</div></div>
             </div>
           </div>
           <a href="quote.html" class="btn btn-red">Request a quote or booking here</a>
@@ -898,7 +903,7 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
             </div>
           </div>
           <div class="field">
-            <label for="q-address">Address</label>
+            <label for="q-address">Suburb or address</label>
             <input id="q-address" name="address" type="text" autocomplete="street-address" required>
           </div>
           <div class="field">
@@ -923,7 +928,7 @@ quote_page = page_hero("Get a Quote or Booking", "Simply fill out the details be
           <p>We're always happy to hear from you.</p>
           <a class="line" href="{TEL}">{ico("phone")}<span><small>Call us on</small>{PHONE}</span></a>
           <a class="line" href="mailto:{EMAIL}">{ico("mail")}<span><small>Email</small>{EMAIL}</span></a>
-          <p class="line" style="display:flex;gap:12px;align-items:center;font-weight:700;margin:0">{ico("clock")}<span><small>Open hours</small><span data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</span></span></p>
+          <p class="line" style="display:flex;gap:12px;align-items:center;font-weight:700;margin:0">{ico("clock")}<span><small>Standard hours</small><span data-closure-text="Closed for on-site work 23 to 30 December. Enquiries are still answered.">7am–7pm · Emergency call-outs 24 hours</span></span></p>
         </aside>
       </div>
     </section>"""
