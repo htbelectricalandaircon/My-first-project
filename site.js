@@ -38,6 +38,19 @@ document.querySelectorAll("input[type='file']").forEach(function (input) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Christmas break (Sydney dates). Notices carry data-show-from / data-show-to and stay hidden outside those dates.
+// During the closure itself (23 to 30 Dec) the "24/7 emergency call-outs" line is swapped, so it doesn't promise attendance.
+(function () {
+  var today;
+  try { today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date()); } catch (err) { return; }
+  document.querySelectorAll("[data-show-from][data-show-to]").forEach(function (el) {
+    if (today >= el.getAttribute("data-show-from") && today <= el.getAttribute("data-show-to")) el.hidden = false;
+  });
+  if (today >= "2026-12-23" && today <= "2026-12-30") {
+    document.querySelectorAll("[data-closure-text]").forEach(function (el) { el.textContent = el.getAttribute("data-closure-text"); });
+  }
+})();
+
 // Lead events for Google Tag Manager. These do nothing until a GTM container is installed.
 window.dataLayer = window.dataLayer || [];
 document.addEventListener("click", function (e) {
