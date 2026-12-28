@@ -52,13 +52,15 @@ for _sp in SUBURB_PAGES:
 SVC_FILE = {sp["slug"]: sp["slug"] + ".html" for sp in SERVICE_PAGES}
 SVC_BY_SLUG = {sp["slug"]: sp for sp in SERVICE_PAGES}
 SUBURB_FILE = {sp["name"]: sp["file"] for sp in SUBURB_PAGES}
+# Items on services.html that link to a section within the service page
+ITEM_ANCHOR = {"Exhaust Fans": "#exhaust-fans"}
 # Which service page each item on services.html links to
 ITEM_PAGE = {
     "Renovation Electrical Work": "renovation-electrician",
     "Power Point Installation": "electrical-installations",
     "Cooktop & Oven Installation": "electrical-installations",
     "Smoke Alarm Installation": "electrical-installations",
-    "Exhaust Fans": "electrical-installations",
+    "Exhaust Fans": "ceiling-fan-installation",
     "Heated Towel Rail Installation": "renovation-electrician",
     "Electrical Repairs & Fault Finding": "emergency-electrician-sydney",
     "Switchboard Upgrades": "switchboard-upgrades",
@@ -238,6 +240,16 @@ def head_seo(filename, title, description):
         out.append('  <script type="application/ld+json">\n' + business_schema() + '\n  </script>')
     return "\n".join(out)
 
+# Pages left untouched until the 13 January 2027 organic review, so they can be compared fairly.
+REVIEW_CONTROLS = {"lighting-installation.html", "electrician-manly.html", "electrician-dee-why.html"}
+
+def quiet_snippets(out):
+    """Stop Google building a page's search description from the notice, contact bar or
+    call-to-action. The text stays visible to visitors."""
+    for cls in ("holiday-notice", "topbar", "cta"):
+        out = out.replace(f'<div class="{cls}"', f'<div class="{cls}" data-nosnippet')
+    return out
+
 def page(filename, title, description, body, active=None, extra_head=""):
     foot_services = "\n".join(f'            <li><a href="{sp["slug"]}.html">{sp["name"]}</a></li>' for sp in SERVICE_PAGES)
     foot_areas = "\n".join(f'            <li><a href="{sp["file"]}">Electrician {sp["name"]}</a></li>' for sp in SUBURB_PAGES)
@@ -401,6 +413,10 @@ def short_form(p, heading, hint, subject, card_cls="form-card"):
             <button type="submit" class="btn btn-red btn-block">Submit</button>
             <p class="form-privacy">We'll only use your details to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
           </form>"""
+
+def breadcrumb(*trail):
+    parts = [f'<a href="{"/" if f == "index.html" else f}">{n}</a>' for n, f in trail[:-1]] + [f'<span aria-current="page">{trail[-1][0]}</span>']
+    return f'\n        <nav class="crumbs" aria-label="Breadcrumb">{" › ".join(parts)}</nav>'
 
 def page_hero(title, sub, extra="", photo=None):
     style = f' style="--photo:url(images/{photo})"' if photo else ""
@@ -743,7 +759,7 @@ for i, (sid, icon, title, intro, items) in enumerate(SERVICES):
             <div class="svc-item">
               <h3>{ico(ic)}{t}</h3>
               <p>{d}</p>
-              <div class="svc-links"><a class="btn btn-red btn-sm" href="quote.html?service={quote(opt)}">Get a quote</a>{f' <a class="more" href="{SVC_FILE[ITEM_PAGE[t]]}">Learn more →</a>' if t in ITEM_PAGE else ""}</div>
+              <div class="svc-links"><a class="btn btn-red btn-sm" href="quote.html?service={quote(opt)}">Get a quote</a>{f' <a class="more" href="{SVC_FILE[ITEM_PAGE[t]]}{ITEM_ANCHOR.get(t, "")}">Learn more →</a>' if t in ITEM_PAGE else ""}</div>
             </div>""" for ic, t, opt, d in items)
     svc_sections += f"""
     <section id="{sid}"{' class="bg-soft"' if i % 2 == 0 else ""}>
@@ -761,7 +777,7 @@ for i, (sid, icon, title, intro, items) in enumerate(SERVICES):
 
 svc_nav = '\n        <div class="svc-nav">' + "".join(
     f'<a href="#{sid}">{title}</a>' for sid, _, title, _, _ in SERVICES) + "</div>"
-services = page_hero("Our Services", "Electrical services, air conditioning installation, and air conditioning servicing, maintenance &amp; repairs.", svc_nav, "page-services.jpg") + svc_sections + f"""
+services = page_hero("Our Services", "Electrical services, air conditioning installation, and air conditioning servicing, maintenance &amp; repairs.", breadcrumb(("Home", "index.html"), ("Services", "services.html")) + svc_nav, "page-services.jpg") + svc_sections + f"""
 
     <section id="work">
       <div class="container">
@@ -828,7 +844,7 @@ region_cards = "".join(f"""
             <h2>{ico("pin")}{name}</h2>
             <ul class="chips">{"".join(suburb_chip(s) for s in subs)}</ul>
           </div>""" for name, subs in REGIONS)
-locations = page_hero("Areas We Service", "Electrical and air conditioning services Sydney wide.", photo="page-locations.jpg") + f"""
+locations = page_hero("Areas We Service", "Electrical and air conditioning services Sydney wide.", breadcrumb(("Home", "index.html"), ("Locations", "locations.html")), "page-locations.jpg") + f"""
 
     <section>
       <div class="container">
@@ -964,10 +980,6 @@ def hero_actions():
           <a href="#enquire" class="btn btn-outline">Get a Free Quote</a>
         </div>"""
 
-def breadcrumb(*trail):
-    parts = [f'<a href="{"/" if f == "index.html" else f}">{n}</a>' for n, f in trail[:-1]] + [f'<span aria-current="page">{trail[-1][0]}</span>']
-    return f'\n        <nav class="crumbs" aria-label="Breadcrumb">{" › ".join(parts)}</nav>'
-
 def reviews_section(cls=""):
     return f"""
     <section{cls}>
@@ -1019,6 +1031,10 @@ for sp in SERVICE_PAGES:
     fn = SVC_FILE[sp["slug"]]
     trail = [("Home", "index.html"), ("Services", "services.html"), (sp["name"], fn)]
     safety = f'\n          <div class="note">{ico("shield")}<p>{sp["safety"]}</p></div>' if sp["safety"] else ""
+    extra_sections = "".join(
+        f'\n          <h2 id="{x["id"]}">{x["title"]}</h2>' + "".join(f"\n          <p>{para}</p>" for para in x["paras"])
+        + (f'\n          <ul class="tick-list">{"".join(f"<li>{ico("check")}<span>{i}</span></li>" for i in x["items"])}</ul>' if x.get("items") else "")
+        for x in sp.get("sections", []))
     quote_tips = "" if not sp.get("quote_tips") else f"""
           <div class="quote-tips">
             <h2>For a faster, more accurate quote</h2>
@@ -1034,7 +1050,7 @@ for sp in SERVICE_PAGES:
         <div class="prose">
           {"".join(f"<p>{para}</p>" for para in sp["intro"])}{areas_para() if sp.get("areas") else ""}
           <h2>{sp["list_title"]}</h2>
-          <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{i}</span></li>" for i in sp["items"])}</ul>{safety}
+          <ul class="tick-list">{"".join(f"<li>{ico('check')}<span>{i}</span></li>" for i in sp["items"])}</ul>{safety}{extra_sections}
           <h2>Why choose HTB Electrical &amp; Air Conditioning?</h2>
           <ul class="tick-list">
             <li>{ico('check')}<span>Licensed electrician <strong>and</strong> air conditioning technician – Contractor Lic. {LICENCE}</span></li>
@@ -1133,7 +1149,8 @@ for sp in SUBURB_PAGES:
           <h2>Your local electrician in {n}</h2>
           <p>{sp["local"]}</p>
           <p>{sp["homes"]}</p>{f"""
-          <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}
+          <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}{f"""
+          <p>{sp["urgent"]}</p>""" if sp.get("urgent") else ""}
           <p>Tony is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
           <h2>Electrical &amp; air conditioning services in {n}</h2>
           <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in services_here)}</ul>
@@ -1242,11 +1259,13 @@ not_found = page_hero("Page Not Found", "Sorry, we couldn't find that page. It m
 PAGES = [
     ("index.html", "Electrician &amp; Air Conditioning North Sydney | HTB Electrical", D, home, "index.html"),
     ("services.html", "Electrical &amp; Air Con Services North Sydney | HTB Electrical",
-     "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air con installation and repairs in North Sydney and across Sydney.", services, "services.html"),
+     "Electrical repairs, switchboards, lighting and EV chargers, plus split system and ducted air con installation and repairs in North Sydney and across Sydney.", services, "services.html",
+     ld(crumbs_ld(("Home", "index.html"), ("Services", "services.html")))),
     ("about.html", "About Tony | North Sydney Electrician | HTB Electrical",
      "Meet Tony – licensed electrician and air conditioning technician running a family-owned business in North Sydney. Honest, fair pricing and tidy work.", about, "about.html"),
     ("locations.html", "Electrician Service Areas Across Sydney | HTB Electrical",
-     "Electrical and air conditioning services across North Sydney, the Lower North Shore, Sydney CBD, Northern Beaches, Inner West, Hills and Eastern Suburbs.", locations, "locations.html"),
+     "Electrical and air conditioning services across North Sydney, the Lower North Shore, Sydney CBD, Northern Beaches, Inner West, Hills and Eastern Suburbs.", locations, "locations.html",
+     ld(crumbs_ld(("Home", "index.html"), ("Locations", "locations.html")))),
     ("contact.html", "Contact HTB Electrical | Electrician North Sydney",
      "Call HTB Electrical & Air Conditioning on " + PHONE + " (7am–7pm, emergency call-outs 24 hours) or send your enquiry. Licensed electrician in North Sydney.", contact, "contact.html"),
     ("quote.html", "Free Electrical &amp; Air Con Quote Sydney | HTB Electrical",
@@ -1264,6 +1283,8 @@ _old_lastmod = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", 
 LASTMOD = {}
 for fn, title, desc, body, active, *head in PAGES:
     path, out = os.path.join(OUT, fn), page(fn, title, desc, body, active, *head)
+    if fn not in REVIEW_CONTROLS:
+        out = quiet_snippets(out)
     previous = open(path, encoding="utf-8").read() if os.path.exists(path) else None
     LASTMOD[fn] = _old_lastmod.get(page_url(fn)) if previous == out and page_url(fn) in _old_lastmod else date.today().isoformat()
     with open(path, "w", encoding="utf-8") as f:
