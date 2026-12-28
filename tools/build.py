@@ -1150,7 +1150,8 @@ for sp in SUBURB_PAGES:
           <p>{sp["local"]}</p>
           <p>{sp["homes"]}</p>{f"""
           <p>{sp["plan"]}</p>""" if sp.get("plan") else ""}{f"""
-          <p>{sp["urgent"]}</p>""" if sp.get("urgent") else ""}
+          <p>{sp["urgent"]}</p>""" if sp.get("urgent") else ""}{f"""
+          <h2>Air conditioning in {n}</h2>""" + "".join(f"\n          <p>{x}</p>" for x in sp["aircon"]) if sp.get("aircon") else ""}
           <p>Tony is both a licensed electrician and an air conditioning technician (HTB contractor licence {LICENCE}), so one call covers your electrical work and your air conditioning – installation, servicing and repairs. We give clear, upfront prices, turn up when we say we will, and leave your home clean and tidy.</p>
           <h2>Electrical &amp; air conditioning services in {n}</h2>
           <ul class="tick-list">{"".join(f'<li>{ico("check")}<a href="{SVC_FILE[slug]}">{SVC_BY_SLUG[slug]["name"]}</a></li>' for slug, _, _ in services_here)}</ul>
