@@ -493,10 +493,15 @@ SUBURB_PAGES = [
          work=['work-ev-charger.jpg', 'job-kitchen-power-point.jpg', 'work-downlights.jpg', 'job-ac-controller-install.jpg'],
          nearby=["North Sydney", "St Leonards", "Cammeray", "Wollstonecraft", "Naremburn", "Artarmon", "Willoughby", "Neutral Bay", "Lane Cove"]),
     dict(name="Cammeray", postcode="2062",
-         desc="Cammeray 2062 electrician for family homes and apartments: switchboard checks, renovation wiring, EV chargers and split or ducted air con. 0403 116 368.",
+         title="Electrician &amp; Air Conditioning Cammeray | HTB Electrical",
+         desc="Split or ducted air conditioning installed, serviced and repaired in Cammeray 2062, plus switchboards, renovation wiring and EV chargers. Call 0403 116 368.",
          local="Cammeray 2062 is a short drive from our North Sydney base, between Crows Nest, Naremburn and Northbridge. Its streets near Miller Street and Cammeray Golf Course mix family homes with apartments.",
          homes="Family homes tend to add load over time – another air conditioner, a bigger kitchen, an electric car in the garage. A switchboard check before the next addition shows whether the board can cope, and we only recommend an upgrade if one is needed. Smoke alarms, ceiling fans and LED downlights are simple ways to make a family home safer and more comfortable.",
          plan='If you\'re extending or updating a family home, start with <a href="renovation-electrician.html">renovation electrical work</a> so power points, lighting and circuits are planned before the walls close. A new kitchen may need a dedicated circuit for the cooktop or oven, and smaller additions like extra power points, smoke alarms or ceiling fans are covered under <a href="electrical-installations.html">electrical installations</a>.',
+         aircon=[
+             'For a family home, the first question is usually split or ducted. <a href="split-system-air-conditioning-installation.html">Split systems</a> suit one or two rooms that get uncomfortable, or a new extension. <a href="ducted-air-conditioning-installation.html">Ducted air conditioning</a> cools or heats several rooms from one system, but it needs enough roof or underfloor space for the indoor unit and the ducts, so we look at that before recommending it.',
+             'Already have a system? <a href="air-conditioning-service-repairs.html">Air conditioning servicing and repairs</a> cover split and ducted units that are blowing warm, leaking or getting noisy. If the unit is near the end of its life, we\'ll tell you whether another repair is worth it.',
+         ],
          what="Family homes and apartments in Cammeray – small repairs to full installations.",
          focus=["renovation-electrician", "switchboard-upgrades", "ev-charger-installation", "air-conditioning-installation", "ducted-air-conditioning-installation"],
          faqs=[
@@ -506,10 +511,15 @@ SUBURB_PAGES = [
          work=['work-cooktop.jpg', 'work-switchboard.jpg', 'work-ev-charger.jpg', 'job-floor-console-ac.jpg'],
          nearby=["North Sydney", "Crows Nest", "Neutral Bay", "Northbridge", "Cremorne", "Naremburn"]),
     dict(name="Kirribilli", postcode="2061",
-         desc="Kirribilli and Milsons Point 2061 electrician for harbourside apartments and terraces: power points, lighting, repairs and split systems. 0403 116 368.",
+         title="Electrician &amp; Air Conditioning Kirribilli | HTB Electrical",
+         desc="Air conditioning and electrical work for Kirribilli and Milsons Point apartments and terraces, with system details for your strata. Call 0403 116 368.",
          local="Kirribilli sits right on the harbour beside the Bridge, just down the hill from our North Sydney base. Most homes are apartments and terraces, many in older buildings, with Milsons Point and Lavender Bay next door.",
          homes="In an apartment block, electrical work usually starts with the building manager or strata – access, parking and, for air conditioning, approval of the system and where the outdoor unit goes. Parts of Kirribilli are heritage conservation areas, so an outdoor unit's position is worth planning early. Older blocks and terraces can also have fewer power points than modern living needs, and original wiring that's worth checking before anything new is added.",
          plan='Extra power points, new lighting and appliance connections fall under <a href="electrical-installations.html">electrical installations</a>. For cooling a single room or a small apartment, a <a href="split-system-air-conditioning-installation.html">split system</a> is usually the simplest choice, and <a href="air-conditioning-installation.html">air conditioning installation</a> explains how the system and its power circuit are planned together. If something stops working, <a href="emergency-electrician-sydney.html">electrical repairs and fault finding</a> are available, with 24-hour emergency call-outs.',
+         aircon=[
+             'In a Kirribilli apartment, the outdoor unit usually decides what is possible. The main things to work out are where it can sit, how the pipes and drain will run, how close it is to the neighbours\' windows and whether the switchboard has room for a dedicated circuit. Photos of the room, the balcony and the switchboard help us start.',
+             'One <a href="split-system-air-conditioning-installation.html">split system</a> is often enough for a living area or bedroom. Terraces with roof or underfloor space may also suit <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>. If you already have a system, we handle <a href="air-conditioning-service-repairs.html">air conditioning servicing and repairs</a> too.',
+         ],
          what="Harbourside apartments, older blocks and terraces in Kirribilli and Milsons Point – small repairs to full installations.",
          focus=["electrical-installations", "split-system-air-conditioning-installation", "air-conditioning-installation", "lighting-installation", "emergency-electrician-sydney"],
          faqs=[
