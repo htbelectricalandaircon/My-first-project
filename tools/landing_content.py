@@ -21,7 +21,7 @@ SERVICE_PAGES = [
         items=[
             "New and additional power points, including USB and outdoor power points",
             "LED downlights, pendants, strip lighting and feature lights",
-            "Ceiling fans and exhaust fans",
+            "<a href='ceiling-fan-installation.html'>Ceiling fans</a> and <a href='ceiling-fan-installation.html#exhaust-fans'>exhaust fans</a>",
             "Dedicated circuits for cooktops, ovens and air conditioners",
             "Smoke alarm installation and replacement",
             "EV charger installation",
@@ -60,7 +60,7 @@ SERVICE_PAGES = [
             "Rough-in of cabling before walls and ceilings are closed",
             "Fit-off of power points, switches, lights and fans",
             "New circuits for cooktops, ovens and other appliances",
-            "Bathroom exhaust fans, heated towel rails and backlit mirrors",
+            "<a href='ceiling-fan-installation.html#exhaust-fans'>Bathroom exhaust fans</a>, heated towel rails and backlit mirrors",
             "Switchboard upgrades when the renovation needs more capacity",
             "Power circuits for new split system or ducted air conditioning",
         ],
@@ -119,6 +119,7 @@ SERVICE_PAGES = [
         related=["split-system-air-conditioning-installation", "ducted-air-conditioning-installation", "air-conditioning-service-repairs"],
     ),
     dict(
+        areas=True,
         slug="emergency-electrician-sydney",
         name="Emergency Electrician",
         title="24/7 Emergency Electrician Sydney &amp; North Sydney | HTB Electrical",
@@ -264,13 +265,13 @@ SERVICE_PAGES = [
         title="Ceiling Fan &amp; Exhaust Fan Installation Sydney | HTB Electrical",
         desc="Ceiling fans and bathroom, laundry or kitchen exhaust fans installed or replaced, with new wiring and controls. Licensed North Sydney electrician. 0403 116 368.",
         h1="Ceiling Fan &amp; Exhaust Fan Installation in Sydney",
-        sub="Stay cool for less with a quiet, efficient ceiling fan – installed safely with new wiring and wall controls if needed.",
+        sub="Ceiling fans for bedrooms, living areas and alfresco spaces, and exhaust fans for bathrooms, laundries and kitchens – installed or replaced by a licensed electrician.",
         banner="banner-electrical.jpg",
         quote_option="Ceiling fan installation",
         intro=[
             "A ceiling fan is one of the cheapest ways to keep a room comfortable, and it works well alongside air conditioning so you can run the air con less. We install ceiling fans in bedrooms, living areas and outdoor alfresco spaces across Sydney.",
             "We can replace an existing light with a fan, run new wiring where there was no light before, and add a wall control or remote. Fans are securely mounted and balanced so they run quietly without wobbling.",
-            "We also install and replace exhaust fans in bathrooms, laundries and kitchens. If yours is noisy, slow to clear steam or has stopped working, we check the fan, its switch and the wiring, then tell you whether it needs a repair or a new unit.",
+            "Looking for a bathroom, laundry or kitchen fan instead? Go to <a href='#exhaust-fans'>exhaust fan installation and replacement</a>.",
         ],
         list_title="What's included",
         items=[
@@ -282,6 +283,20 @@ SERVICE_PAGES = [
             "Secure mounting and balancing for quiet running",
             "Bathroom, laundry and kitchen exhaust fan installation and replacement",
         ],
+        sections=[dict(
+            id="exhaust-fans",
+            title="Exhaust fan installation and replacement",
+            paras=[
+                "We install and replace exhaust fans in bathrooms, laundries and kitchens. If yours is noisy, slow to clear steam or has stopped working, we check the fan, its switch and the wiring, then tell you whether it needs a repair or a new unit.",
+                "A replacement is simplest when the new fan suits the existing opening and wiring. A new fan takes more planning: where it sits, how it is switched and where the moist air is ducted. In an apartment, the ducting may be shared or need strata approval, so tell us if you're in a strata building.",
+            ],
+            items=[
+                "Replacing noisy, slow or failed exhaust fans",
+                "New exhaust fans, including the wiring and switch",
+                "Switched with the light, on its own switch or on a timer",
+                "Can be planned with a <a href='renovation-electrician.html'>bathroom or laundry renovation</a>",
+            ],
+        )],
         safety=None,
         work=["job-ceiling-fan-living.jpg", "job-ceiling-fan-bedroom.jpg", "work-ceiling-fan.jpg", "work-downlights.jpg", "work-pendants.jpg", "work-split-system.jpg"],
         faqs=[
@@ -422,6 +437,7 @@ SUBURB_PAGES = [
          local="Mosman 2088 runs from Federation homes near Military Road to waterfront houses around Balmoral and Beauty Point, with Clontarf and Cremorne nearby. Many of its older properties may still have older wiring and switchboards.",
          homes="Before an older home takes on ducted air conditioning, an induction cooktop or an EV charger, a switchboard check is a sensible first step. Old fuse boards can be replaced with circuit breakers and RCD safety switches, and tired halogen downlights with energy-efficient LEDs.",
          plan='Renovating a Federation home is best planned early: <a href="renovation-electrician.html">renovation electrical work</a> explains how planning, rough-in and fit-off fit around the build. A new kitchen may need a dedicated cooktop or oven circuit, and new lighting, power points or appliance connections are covered by <a href="electrical-installations.html">electrical installations</a>. For cooling, larger homes often suit <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>, and existing split and ducted systems can be looked after with <a href="air-conditioning-service-repairs.html">air conditioning servicing and repairs</a>.',
+         urgent='After heavy rain, water in an outdoor light or power point can trip a safety switch, so gardens, pools and decks are worth checking first. If the switch won\'t reset with those circuits off, an <a href="emergency-electrician-sydney.html">emergency electrician</a> can trace the fault.',
          what="Federation homes, waterfront houses and apartments in Mosman, from small repairs to full installations.",
          focus=["ducted-air-conditioning-installation", "air-conditioning-service-repairs", "switchboard-upgrades", "renovation-electrician", "air-conditioning-installation"],
          faqs=[
@@ -437,6 +453,7 @@ SUBURB_PAGES = [
          local="Neutral Bay 2089 sits right next door to our North Sydney base, with Cremorne, Kirribilli and Mosman close by. The suburb mixes apartment blocks, older homes and busy shops along Military Road.",
          homes="Older apartment buildings can have fewer power points than modern living needs, and wiring that's worth checking before anything new is added. Air conditioning in an apartment usually needs strata approval first, and we can provide the system details and outdoor unit location your strata asks for.",
          plan='Adding or relocating power points, upgrading lighting or connecting a new appliance falls under <a href="electrical-installations.html">electrical installations</a>. Swapping an old cooktop or oven in an apartment kitchen? We check first whether it needs a new circuit, as part of our <a href="electrical-installations.html">electrical installations</a>. Planning a bigger update to an older home? See <a href="renovation-electrician.html">renovation electrical work</a>. For cooling, apartments usually suit a <a href="split-system-air-conditioning-installation.html">split system</a>, while houses with roof or ceiling space can take <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>.',
+         urgent='Lost power in your unit while the hallway lights are still on? The fault is more likely to be in your own circuits than in the building\'s supply. Our <a href="emergency-electrician-sydney.html">emergency electrician</a> page covers what to check before you call.',
          what="Apartments, older homes and shops in Neutral Bay, from small repairs to full installations.",
          focus=["electrical-installations", "split-system-air-conditioning-installation", "ducted-air-conditioning-installation", "air-conditioning-installation", "lighting-installation"],
          faqs=[
@@ -451,7 +468,8 @@ SUBURB_PAGES = [
          desc="Cremorne and Cremorne Point 2090 electrician: switchboard upgrades for older wiring, LED lighting, ceiling fans and split system air con. 0403 116 368.",
          local="Cremorne 2090 and Cremorne Point sit between Neutral Bay and Mosman. They have a mix of Art Deco apartment blocks, harbourside homes and family houses, and in older buildings the original wiring may be due for an update.",
          homes="Signs an older switchboard needs attention include ceramic fuses, no RCD safety switches, breakers that trip when several appliances run at once, and scorch marks or buzzing. LED lighting, ceiling fans and a quiet, neatly installed split system are simple ways to make an older home more comfortable.",
-         plan='In an Art Deco apartment, <a href="renovation-electrician.html">renovation electrical work</a> is a chance to bring wiring, power points and lighting up to date while the walls are open. For a new cooktop, oven or kitchen exhaust fan, or one-off jobs like extra power points or new lights, see <a href="electrical-installations.html">electrical installations</a>. Family houses with roof space can suit <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>, while most apartments suit a <a href="split-system-air-conditioning-installation.html">split system</a>.',
+         plan='In an Art Deco apartment, <a href="renovation-electrician.html">renovation electrical work</a> is a chance to bring wiring, power points and lighting up to date while the walls are open. For a new cooktop or oven, or one-off jobs like extra power points or new lights, see <a href="electrical-installations.html">electrical installations</a>. Family houses with roof space can suit <a href="ducted-air-conditioning-installation.html">ducted air conditioning</a>, while most apartments suit a <a href="split-system-air-conditioning-installation.html">split system</a>.',
+         urgent='If a fuse keeps blowing or part of the home goes dead, stop using that circuit and never fit heavier fuse wire to keep it going. See our <a href="emergency-electrician-sydney.html">emergency electrician</a> page for the warning signs that need attention straight away.',
          what="Art Deco apartments, harbourside homes and family houses in Cremorne, from small repairs to full installations.",
          focus=["switchboard-upgrades", "split-system-air-conditioning-installation", "ducted-air-conditioning-installation", "lighting-installation", "renovation-electrician"],
          faqs=[
@@ -516,6 +534,7 @@ SUBURB_PAGES = [
          local="Lane Cove 2066 is a short drive west of our North Sydney base, past St Leonards. Established family homes line its leafy streets, newer apartment buildings sit closer to the village shops, and Greenwich, Longueville, Riverview and Northwood are next door.",
          homes="Larger family homes often suit ducted air conditioning, while apartments and single rooms usually suit a split system. Either way the system needs a suitable power circuit, and because Tony is a licensed electrician as well as an air conditioning technician, we do that part ourselves instead of bringing in a second trade.",
          plan='Before adding ducted air con or an <a href="ev-charger-installation.html">EV charger</a> to an established home, a <a href="switchboard-upgrades.html">switchboard check</a> shows whether the board can take the extra load, and we\'ll tell you if an upgrade is actually needed. For gardens, decks and entrances, <a href="lighting-installation.html">outdoor and garden lighting</a> is part of our lighting work.',
+         urgent='Lights flickering in one room often come down to a fitting or connection, while flickering through the whole house can point to the supply. Burning smells, buzzing or sparks are urgent: our <a href="emergency-electrician-sydney.html">emergency electrician</a> page explains how to make things safe.',
          what="Family homes, apartments and local businesses in Lane Cove – small repairs to full installations.",
          focus=["ducted-air-conditioning-installation", "split-system-air-conditioning-installation", "switchboard-upgrades", "ev-charger-installation", "lighting-installation"],
          faqs=[
