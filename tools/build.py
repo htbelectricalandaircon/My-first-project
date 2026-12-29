@@ -1,4 +1,4 @@
-import html, json, os, re, struct, sys
+import base64, hashlib, html, json, os, re, struct, sys
 from datetime import date
 from urllib.parse import quote
 
@@ -170,6 +170,37 @@ GTM_HEAD = "" if not GTM_ID else f"""
 GTM_BODY = "" if not GTM_ID else f"""
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>"""
 
+# Browser security rules, sent as <meta> tags because GitHub Pages cannot send custom headers.
+# Only this site, Google Tag Manager and Analytics, the Google map and FormSubmit are allowed.
+# The two small inline scripts are allowed by fingerprint (sha256), so any other inline script is
+# refused. The fingerprints are worked out here at build time.
+# Before adding a new tag in Google Tag Manager (Google Ads, Meta pixel, chat and so on), add its
+# address here, rebuild and test it. Otherwise browsers will block it.
+HTTPS_JS = ("if(location.protocol==='http:'&&location.hostname==='htbelectrical.com.au')"
+            "location.replace('https:'+location.href.slice(5));")
+
+def _sha(js):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode() + "'"
+
+_inline = [HTTPS_JS] + re.findall(r"<script>(.*?)</script>", GTM_HEAD, re.S)
+_google = "https://*.googletagmanager.com https://*.google-analytics.com"
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' https://*.googletagmanager.com " + " ".join(_sha(js) for js in _inline),
+    "style-src 'self' 'unsafe-inline'",
+    f"img-src 'self' data: {_google} https://*.g.doubleclick.net https://www.google.com https://www.google.com.au",
+    f"connect-src 'self' {_google} https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.au",
+    "frame-src https://www.googletagmanager.com https://maps.google.com https://www.google.com",
+    "form-action 'self' https://formsubmit.co",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+])
+SECURITY_HEAD = f"""
+  <meta http-equiv="Content-Security-Policy" content="{CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>{HTTPS_JS}</script>"""
+
 def page_url(filename):
     return SITE + "/" if filename == "index.html" else f"{SITE}/{filename}"
 
@@ -262,7 +293,7 @@ def page(filename, title, description, body, active=None, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8">{SECURITY_HEAD}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{html.escape(description)}">
