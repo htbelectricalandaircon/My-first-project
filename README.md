@@ -28,6 +28,14 @@ duplicate titles and sitemap problems, and exits with an error if any are found:
 python3 tools/seo_check.py .
 ```
 
+## Security settings
+
+Every page carries a content security policy, a referrer policy and an http to https redirect,
+all built in `tools/build.py` (`CSP`, `SECURITY_HEAD`). Before adding a new tag in Google Tag
+Manager, or any new embed or form service, add its address to `CSP`, rebuild and test it.
+Otherwise browsers will block it. Never put passwords, customer quotes or job documents in this
+repository on any branch: it is public.
+
 Set `GTM_ID` in `tools/build.py` only once the real Google Tag Manager container exists.
 
 ## Updating the Google reviews

@@ -4,7 +4,7 @@
 Usage:  python3 tools/seo_check.py [site_dir] [--json out.json]
 Exit code is 1 when a blocking problem is found (broken link, invalid JSON-LD, missing title, etc).
 """
-import itertools, json, os, re, shutil, subprocess, sys
+import base64, hashlib, itertools, json, os, re, shutil, subprocess, sys
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
@@ -206,6 +206,16 @@ print("Suburb unique text share: min", min(unique.values()), "max", max(unique.v
 print("Images:", len(images), "files,", sum(v["kb"] for v in images.values()), "KB total")
 print(f"\nWARNINGS ({len(warnings)})")
 for k, v in Counter(warnings).most_common(): print(" -", k, f"(x{v})" if v > 1 else "")
+# Security policy: present on every page, and every inline script matches an allowed fingerprint
+for f in sorted(pages):
+    raw = open(os.path.join(ROOT, f), encoding="utf-8").read()
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', raw)
+    if not m: errors.append(f"{f}: missing Content-Security-Policy"); continue
+    if m.start() > raw.find("<script"): errors.append(f"{f}: Content-Security-Policy must come before scripts")
+    for js in re.findall(r"<script>(.*?)</script>", raw, re.S):
+        h = base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode()
+        if f"'sha256-{h}'" not in m[1]: errors.append(f"{f}: inline script not allowed by the policy")
+    if re.search(r'\son[a-z]+="', raw): errors.append(f"{f}: inline event handler would be blocked")
 print(f"\nERRORS ({len(errors)})")
 for e in errors: print(" -", e)
 sys.exit(1 if errors else 0)
